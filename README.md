@@ -149,7 +149,7 @@ Client setup: [Claude Code](docs/client-claude-code.md) ·
 Claude users can start from the
 [connector directory listing](https://claude.ai/directory/connectors/elevenflo). ChatGPT
 users should start with the
-[published app directory](https://chatgpt.com/apps/elevenflo/asdk_app_6a27946962bc819180664633b81cc507)
+[published app directory](https://chatgpt.com/plugins/elevenflo)
 unless using private/workspace Developer Mode.
 
 ## Support
