@@ -66,10 +66,9 @@ relevant terminal notice rather than relying on a projected date.
   appears, in any order and ignoring case. When a date or docket entry number is
   known, start with those filters and omit `query` and type filters.
 - Filters: `document_type_tags` accepts only category keys and canonical
-  tags; an unknown value returns a typed error listing the allowed values. Only
-  entries with classified documents carry tags; entries known only from court
-  RSS carry the court's short label and no tags, so tag and text filters can
-  exclude them.
+  tags; an unknown value returns a typed error listing the allowed values. A sale or schedule filing can match its court caption before a
+  document is held. These entries carry `caption_type_tags` and an empty
+  `documents` list. Other unclassified entries can be missed by a type filter.
 - Returns: the `case_id`, `entries`, evidence and, when more entries follow,
   `next_cursor`; PDF/text flags describe held artifacts. Each entry
   carries its `docket_entry_number`, `date_filed` and `docket_text`, the court's
