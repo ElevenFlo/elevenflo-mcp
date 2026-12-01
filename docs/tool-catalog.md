@@ -287,7 +287,7 @@ Call this before you query an unfamiliar dataset.
   in `fields` and names the rest by type in `more_fields`. Pass any of those
   names as `fields` to get their rows; that response holds the dataset, its
   title, what one row is and the rows asked for, in the order asked.
-- `case_fields` lists the case facts every dataset except `cases` carries
+- `case_fields` lists the case facts shared by the bankruptcy datasets other than `cases`
   (chapter, court, judge, petition date, size ranges and the like) with each
   one's type and its allowed values when the list is short. They filter,
   select and group like the dataset's own fields; pass one as `fields` for its
