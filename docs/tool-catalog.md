@@ -495,8 +495,9 @@ Count and summarize records across one dataset.
   court's own docket is on file, and the ruling once the bankruptcy docket or
   that district docket records one. A null disposition does not establish a
   pending appeal; a panel's or court of appeals' docket is not collected.
-- `counsel-appearances`: one row per notice of appearance, pro hac vice motion
-  or request for notice that names a client, a firm or an attorney: who
+- `counsel-appearances`: one row per filing. Filter `representation_event` for an appearance, withdrawal or substitution.
+  Search `outgoing_counsel` or `incoming_counsel` for an explicit change and open `change_page_url` for the evidence.
+  An effective date is reported when stated. Notices of appearance, pro hac vice motions and requests for notice show who
   represents whom, including creditors, lenders and ad hoc groups no retention
   order covers. A firm is recognized only when a retention, a fee application
   or the firm directory already names it. An appearance is not a court-approved
