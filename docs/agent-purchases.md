@@ -124,3 +124,14 @@ indexing. Use remains subject to the
 [terms of use](https://elevenflo.com/terms-of-use); contact
 [support](https://elevenflo.com/contact-us) with your purchase ID for payment
 questions.
+
+
+## Court filings
+
+To check a main PDF and its attachments, call `list_docket_entries` with one
+`docket_entry_numbers` value and `include_filing_availability: true`.
+Held files include their document links. On a recognized Claude connection,
+a missing public filing can include a review link for that exact court file.
+The signed-in reader checks availability and approves any court fee on ElevenFlo. The docket also supports a single approval for a selection of filings.
+This MCP call only reads status. A PACER filing uses a separate court fee ledger
+from MCP credits. The same at-cost terms apply to Free and Pro.
