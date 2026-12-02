@@ -163,6 +163,10 @@ returns `invalid_query` naming the position to fix.
 - Returns: document rows with `document_id`, `document_url`, case,
   `docket_text` (the court's docket text in full), `docket_entry_number`, date
   and a matching excerpt. Court documents come newest first and add type tags.
+  A filing search adds `has_more_matches` when additional matching filings
+  were not returned. The search has no page cursor: narrow it by `case_id`,
+  date range or keyword to reach others. A date range alone can repeat or
+  skip filings that share the oldest returned date.
   Transcripts come in relevance order and add `transcript_source_kind`. An
   unknown `document_type_tags` value returns the allowed values.
 - The filing type `venue_or_dismissal_motion` covers motions to transfer venue,
