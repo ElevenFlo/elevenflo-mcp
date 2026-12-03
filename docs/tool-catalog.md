@@ -522,7 +522,9 @@ Count and summarize records across one dataset.
   tiers. Proposed is not approved; a status comes from an entered order.
 - `professional-retention-rates`: one row per stated rate tier. Compare like
   with like: filter `band`, `period=hour` and `currency_code`, and filter
-  `basis`, because a requested rate is not an approved one.
+  `basis`, because a requested rate is not an approved one. Filter
+  `application_date_filed` for engagements applied for in a period, and select
+  `source_pages` for the filed page of a tier.
 - `professional-retention-fee-terms` — compare monthly, sale and restructuring terms by firm, role, fee kind, source basis and currency. Select `source_quote` for exceptions and credits and `source_pages` for the filed evidence.
 - `fee-applications`
 - `fee-decisions`
