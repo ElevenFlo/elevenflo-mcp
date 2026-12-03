@@ -19,8 +19,9 @@ permissions remain required.
 
 ## What the tools can access
 
-Apart from saving and deleting your own monitors, ElevenFlo MCP only reads. It
-can return:
+ElevenFlo reads public court records and research data. You can also manage your
+own monitors and ask ElevenFlo staff to add coverage or investigate a problem.
+The tools cover:
 
 - Bankruptcy case metadata
 - Docket entries

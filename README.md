@@ -96,13 +96,10 @@ any other slug resolves as `unknown_dataset`.
 
 ## Boundary
 
-Apart from saving, editing and deleting the signed-in user's own monitors, the
-public MCP cannot write data, file documents, send messages, modify
-dockets, manage accounts or billing, grant access to other users, expose
-internal operating tools, or return raw publisher article text. Structured-data
-responses expose only public fields and capabilities for the caller's tier.
-OAuth grants and account entitlements still determine the request-scoped tool
-catalog.
+Court records are read-only. The connector can save or delete your own monitors.
+When you ask, it can also send ElevenFlo staff a coverage request or a report
+about a filing, citation or tool result. Dataset fields and available actions
+depend on the connected account’s permissions.
 
 Scheduling, notifications, email drafts, and workspace storage belong to the
 host client, not to ElevenFlo MCP.
@@ -113,8 +110,8 @@ ElevenFlo MCP is available on every ElevenFlo plan and is provisioned
 automatically; there is no separate access request. You need an ElevenFlo
 account with a verified email address and an MCP-compatible client.
 
-Each successful tool response uses MCP credits based on returned records
-and content bytes. Free includes 200 per calendar month with no daily limit;
+Metered calls use MCP credits based on returned records and content bytes.
+Checking the plan and credit balance, requesting coverage and sending feedback are unmetered. Free includes 200 per calendar month with no daily limit;
 Pro includes 10,000 per month and 2,000 per rolling day. Clients share the account's
 120 requests per minute. See the [credit formula](https://elevenflo.com/docs/mcp/tool-catalog#credits)
 and current account balances. Failed calls are not charged.
