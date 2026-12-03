@@ -289,8 +289,9 @@ Call this before you query an unfamiliar dataset.
   `cases_covered`, caveats, one `fields` table and example calls. Each field
   row gives its name, type, unit, `fill` (the share of rows that hold a
   value), allowed values, the filter operators it accepts and its meaning.
-  `extra_filters` lists filters that are not fields; `sort` and `facets` list
-  the fields that sort and facet.
+  Overview `extra_filters` groups filter-only names that share a definition.
+  Pass a filter name as `fields` for its individual definition. `sort` and
+  `facets` list the fields that sort and facet.
 - Every description is one credit. A wide dataset describes its main fields
   in `fields` and names the rest by type in `more_fields`. Pass any of those
   names as `fields` to get their rows; that response holds the dataset, its
