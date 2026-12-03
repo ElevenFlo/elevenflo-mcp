@@ -128,10 +128,10 @@ questions.
 
 ## Court filings
 
-To check a main PDF and its attachments, call `list_docket_entries` with one
-`docket_entry_numbers` value and `include_filing_availability: true`.
-Held files include their document links. On a recognized Claude connection,
-a missing public filing can include a review link for that exact court file.
-The signed-in reader checks availability and approves any court fee on ElevenFlo. The docket also supports a single approval for a selection of filings.
-This MCP call only reads status. A PACER filing uses a separate court fee ledger
-from MCP credits. The same at-cost terms apply to Free and Pro.
+Ask for specific filings from one case, for example “Get docket entries 21, 24 and 28. Show me any court fees before I approve.”
+Use `list_docket_entries` with `docket_entry_numbers` and `include_filing_availability: true`. A single entry includes attachments.
+For several entries the default selection is the main PDFs. Use `filing_court_file_ids` for specific exhibits.
+Return the held PDFs immediately. On a supported Claude connection, share the batch’s `filing_review_url` as **Review court fees on ElevenFlo**.
+It opens one itemized review for the missing files. Free and Pro readers approve the maximum there and pay the actual court fee for each PDF obtained.
+After approval, repeat the lookup and use `read_document_pages` when the document ID becomes available.
+Checking availability incurs no court fee. Court fees are billed separately from MCP credits.
