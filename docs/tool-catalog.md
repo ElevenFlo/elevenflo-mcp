@@ -89,6 +89,21 @@ relevant terminal notice rather than relying on a projected date.
   opens with the reader's own PACER login; PACER fees may apply. Document,
   summary, page and key-document results carry the same object.
 
+For a historical hearing calendar, give `date_filed_to` as the inclusive
+cutoff and `hearing_window` with the inclusive court-local hearing
+`date_from` and `date_to`. Use `limit: 25` for a case calendar. The result
+includes `hearing_passages` from filings or docket text that mention dates in
+the window, and linked notices of changes that do not restate a date.
+The tool uses docket wording only when the retained record predates the cutoff.
+In this mode, `query` matches the returned evidence text and proceeding numbers.
+Read each passage for the operative date and whether it was set, moved,
+cancelled or held. `matched_dates` identifies dates in the passage, and may
+include an earlier setting. Cite `page_url` if supplied. Preserve each
+adversary docket's court locator even when entry numbers match. Leave
+filing availability, entry-number and document-type filters off. A
+`next_cursor` means there are more sources to scan. Some filings or pages
+may be unavailable. The current calendar is in `hearing-sessions`.
+
 ## Monitors and case updates
 
 ### `list_case_updates`
