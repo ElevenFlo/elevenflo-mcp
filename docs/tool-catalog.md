@@ -158,11 +158,15 @@ example `"cash collateral" AND (objection OR NOT interim)`. A malformed query
 returns `invalid_query` naming the position to fix.
 
 - Inputs: `query`; optional `content_type` (`filing`, the default, or
-  `transcript`), `case_id`, `document_type_tags` (not transcripts), inclusive
+  `transcript`), `case_id`, filing-only `court` and `document_type_tags`, inclusive
   `date_filed_from`/`date_filed_to` dates, and `limit` from 1 to 25.
 - Returns: document rows with `document_id`, `document_url`, case,
   `docket_text` (the court's docket text in full), `docket_entry_number`, date
   and a matching excerpt. Court documents come newest first and add type tags.
+  Use `court` for one district. Its jurisdiction name (`New Jersey`), PACER ID
+  (`njb`) and citation (`Bankr. D.N.J.`) select the same court. Ambiguous or
+  unknown names return `invalid_court`. A filing whose docket locator names a
+  different court is omitted and counted in `omitted_conflicting_court`.
   A filing search adds `has_more_matches` when additional matching filings
   were not returned. The search has no page cursor: narrow it by `case_id`,
   date range or keyword to reach others. A date range alone can repeat or
