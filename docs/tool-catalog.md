@@ -183,7 +183,7 @@ returns `invalid_query` naming the position to fix.
   `additional_matched_pages`, with excerpts and links for up to two other
   matching physical pages per filing.
   Filings default to newest first and include type tags. With `sort_by="relevance"`
-  matching filing text determines the order. Ties retain newest-first ordering.
+  the filing body must satisfy the query. Matching terms in the body and docket title determine the order. Ties retain newest-first ordering.
   For court rulings, `sort_by="court_orders_first"` moves order-tagged filings
   ahead of other filings within the first ten relevance matches. This uses the
   same ten candidates for smaller limits and preserves the remaining results
