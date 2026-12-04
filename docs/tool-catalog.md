@@ -177,7 +177,9 @@ returns `invalid_query` naming the position to fix.
   `date_filed_from`/`date_filed_to` dates, and `limit` from 1 to 25.
 - Returns: document rows with `document_id`, `document_url`, case,
   `docket_text` (the court's docket text in full), `docket_entry_number`, date
-  and a matching excerpt. Court documents come newest first and add type tags.
+  and a matching excerpt. A numbered PDF excerpt includes its physical
+  `page` and `page_url`. Open that page for the surrounding text.
+  Court documents come newest first and add type tags.
   Use `court` for one district. Its jurisdiction name (`New Jersey`), PACER ID
   (`njb`) and citation (`Bankr. D.N.J.`) select the same court. Ambiguous or
   unknown names return `invalid_court`. A filing whose docket locator names a
