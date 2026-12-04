@@ -43,8 +43,8 @@ structured dataset.
 - Inputs: `query` (required) and `limit` (1 to 50). Any other argument is
   rejected with `invalid_input` naming the argument, never an empty result.
 - Returns: `case_id`, identifying metadata, petition date, chapter, the
-  petition asset and liability brackets with `assets_basis_quality` and
-  `liabilities_basis_quality` (`evidenced` or `legacy_unverified`), document
+  asset and liability brackets with the subject debtor, selection basis, reporting scope,
+  evidence quality (`evidenced`, `fjc_reported` or `legacy_unverified`) and a source link when available, document
   coverage and case-type tags. Best match first.
 
 ### `list_docket_entries`
