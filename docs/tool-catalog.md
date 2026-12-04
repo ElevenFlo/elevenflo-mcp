@@ -179,9 +179,9 @@ returns `invalid_query` naming the position to fix.
   `docket_text` (the court's docket text in full), `docket_entry_number`, date
   and a matching excerpt. A numbered PDF excerpt includes its physical
   `page` and `page_url`. Open that page for the surrounding text.
-  In a relevance-ranked filing search, the first five results can also include
-  `additional_matched_pages`, with excerpts and links for up to two other
-  matching physical pages per filing.
+  Among the first five results, relevance-ranked filings can include excerpts
+  and links for up to two other physical pages in `additional_matched_pages`.
+  A newest-first search within one case also returns these pages for order-tagged filings.
   Filings default to newest first and include type tags. With `sort_by="relevance"`
   the filing body must satisfy the query. Matching terms in the body and docket title determine the order. Ties retain newest-first ordering.
   For court rulings, `sort_by="court_orders_first"` moves order-tagged filings
