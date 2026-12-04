@@ -179,7 +179,8 @@ returns `invalid_query` naming the position to fix.
   `docket_text` (the court's docket text in full), `docket_entry_number`, date
   and a matching excerpt. A numbered PDF excerpt includes its physical
   `page` and `page_url`. Open that page for the surrounding text.
-  Court documents come newest first and add type tags.
+  Filings default to newest first and include type tags. With `sort_by="relevance"`
+  matching filing text determines the order. Ties retain newest-first ordering.
   Use `court` for one district. Its jurisdiction name (`New Jersey`), PACER ID
   (`njb`) and citation (`Bankr. D.N.J.`) select the same court. Ambiguous or
   unknown names return `invalid_court`. A filing whose docket locator names a
