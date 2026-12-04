@@ -23,7 +23,8 @@ monitors whose changes `list_case_updates` reads.
 - [Troubleshooting](troubleshooting.md)
 - [Support](support.md)
 
-The tool catalog is the source of truth for what the connector exposes.
+The tool catalog describes the tools. In your signed-in connector, use
+`list_datasets` to see the datasets available to your account.
 Scheduling, notifications, email drafts, and client-side storage belong to
 your client, not to ElevenFlo MCP.
 

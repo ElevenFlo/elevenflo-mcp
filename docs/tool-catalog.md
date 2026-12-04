@@ -283,7 +283,7 @@ names a case (`case_id`, `id`, `case_name`, `case_number`,
 
 ### `list_datasets`
 
-List every dataset, or count one case's records in each.
+List the datasets available to your signed-in account, or count one case's records in each.
 
 - Inputs: optional `case_id`, a case identifier returned by `find_cases`.
 - Returns: `columns` once (`dataset`, `one_row_per`), then `stages` in the
@@ -358,7 +358,7 @@ Count and summarize records across one dataset.
   state, `partial` marks a time bucket that starts before `complete_since`,
   and `totals` gives each metric over every group.
 
-### Available datasets
+### Dataset examples
 
 - `cases`: one row per canonical bankruptcy case for screening by chapter,
   Subchapter V election, court and state, petition date, entity form and
@@ -401,8 +401,8 @@ Count and summarize records across one dataset.
   creditor, or the one row whose description is the debt Schedule H notes
   after the creditor's name), `line_match_name_differs`, `ambiguous`, `no_matching_row`,
   `schedule_not_read` and `no_reference` carry no confirmed obligation.
-  `obligation_row_id` is the `id` of the row in `scheduled-claims` or
-  `executory-contracts`; one debt with several codebtors repeats on each, so
+  `obligation_row_id` identifies the linked claim or contract schedule row.
+  One debt with several codebtors repeats on each, so
   count distinct `obligation_row_id` and do not sum `obligation_amount_usd`.
   Schedule H does not say whether a codebtor is a guarantor or a co-borrower;
   `codebtor_debt_description_as_filed` carries what a filing prints about the
@@ -418,20 +418,13 @@ Count and summarize records across one dataset.
   the reference is to Schedule D or E/F, `codebtor_own_row_status` says what
   that debtor's own schedule lists for the creditor (`one_row`,
   `several_rows`, `no_matching_row`, `schedule_not_read`) and
-  `codebtor_own_row_id` is its row in `scheduled-claims`: the same debt
-  scheduled by a second debtor, never a second exposure.
+  `codebtor_own_row_id` identifies the corresponding claim row on the
+  codebtor's own schedule. The same debt appears on both schedules.
   `codebtor_own_row_basis` says whether the row's description and lien
   read as the debt or it is only the one row naming the creditor, and
   `codebtor_own_amount_agrees` whether both debtors state one amount.
   `scheduled_debtor_stated_role` and `codebtor_stated_role` carry
   `borrower` or `guarantor` only where a debtor's own row prints it.
-- `scheduled-claims`: one claim listed on a Schedule D or E/F, with its
-  bucket (`secured`, `priority_unsecured`, `nonpriority_unsecured`), stated
-  amounts and disputed, contingent and unliquidated checkboxes. A secured
-  claim's `claim_nature_as_filed`, `collateral_description_as_filed` and
-  `lien_description_as_filed` are read apart: when one agent holds several
-  facilities on the same collateral, the lien names the facility. An aggregate
-  needs `case_id` or `search`.
 - `sofa-disclosures`: one answer to a Statement of Financial Affairs
   (Official Form 207) question, with its `disclosure_type`, party, amount, dates
   and the source text that states it. An aggregate needs `case_id`.
@@ -448,12 +441,6 @@ Count and summarize records across one dataset.
 - `monthly-operating-report-case-periods`
 - `monthly-operating-report-coverage`
 - `keip-kerp`
-- `keip-kerp-terms`: one row per payout trigger or payment condition of a
-  program at one stage. Join `program_id` to a `keip-kerp` id. Compare the
-  `requested` and `authorized` rows that share a `term_label`; `order_effect`
-  says what the order did. Read `award_amount` with `award_unit` and
-  `award_scope`. Select `citations` for the source pages. A program without
-  rows has no terms available in this dataset; that does not show it has none.
 - `asset-sales`
 - `case-assets`
 - `contract-treatment-events`
@@ -482,16 +469,6 @@ Count and summarize records across one dataset.
   concerns and carries no ruling. `objections_on_file` on a motion row counts
   docket entries titled as an objection that cite the motion; 0 does not show
   the request was unopposed.
-- `plans`: each case's current Chapter 11 plan with lifecycle status, type,
-  proponent, and filing, confirmation, and effective dates. A withheld date is
-  null, never zero; an empty result never proves a plan event did not occur.
-- `plan-classes`: one row per class, with class-level recovery estimates and
-  the published `recoveries` when available. `recovery_mid_percent` can be
-  calculated from the class's bounds. Use the individual outcomes for elections.
-- `plan-class-recoveries`: one row per published recovery outcome. Filter
-  by `case_id`. Use `class_id` to join the class terms and `outcome`
-  and `outcome_label` to check which condition applies. Select `citations`
-  to verify stated estimates and terms on the source page.
 - `disclosure-solicitation-events`
 - `ballot-class-results`
 - `post-confirmation-reports`
@@ -542,21 +519,15 @@ Count and summarize records across one dataset.
   `basis`, because a requested rate is not an approved one. Filter
   `application_date_filed` for engagements applied for in a period, and select
   `source_pages` for the filed page of a tier.
-- `professional-retention-fee-terms` — compare monthly, sale and restructuring terms by firm, role, fee kind, source basis and currency. Select `source_quote` for exceptions and credits and `source_pages` for the filed evidence.
 - `fee-applications`
 - `fee-decisions`
 - `fees-by-professional`: cumulative requested and allowed fee economics by applicant, case, and currency; group by `firm_name` for requested fees by firm. Requested fees are not court-allowed fees. Affiliates appear separately without parent-firm consolidation, and roles may be unknown. The public `requested_amount_rejected` boolean indicates that requested economics exclude rejected documents; surviving requests in the same rollup still contribute. `allowance_note` states in plain words when allowed totals are blank, when a final basis also counts interim awards, or when combined or undated awards are left out or added unchecked. Monetary sorts require `currency_code` with `eq`; the default sort is latest filing date. `sources` identifies contributors separately for each monetary field, with availability, counts and truncation. Null provenance awaits reprojection. Order-date filters select applicants without rebasing their lifetime totals to the selected month.
-- `fee-timekeepers`: named historical billing rates by firm and case. Filter
-  `timekeeper_name` with name tokens in any order, `organization_name`,
-  `timekeeper_title`, or `hourly_rate`. Group partner rates by firm, filing year,
-  and currency; aggregates default to monthly, final, and first-and-final
-  applications. Rates are observed billing evidence, not current market rates.
 - `fee-time-entries`
 
-This page is a static copy of the public catalog. Call
-`list_datasets` for the live list and `describe_dataset`
-for each dataset's fields, operations, and limits. Datasets outside the public
-catalog return `unknown_dataset`, and its `recovery` names the closest dataset names.
+Browse [Datasets](https://elevenflo.com/datasets) for public previews. In
+your signed-in connector, call `list_datasets` for the full catalog available
+to your account. Call `describe_dataset` for each dataset's fields, operations,
+limits, and example queries.
 
 `hearing-sessions` uses schema `hearing-sessions.v4`. `scope_kind` distinguishes
 bankruptcy-case, single-adversary, joint-adversary and unresolved ownership.

@@ -46,10 +46,11 @@ activity separate from cumulative totals.
 
 ## Build a model from case data
 
-Resolve the case with `find_cases`. Pass its `case_id` to `list_datasets` to see
-which datasets hold rows for that case. With Pro, use `search_dataset` with
-the same `case_id` to read those rows. A row count can guide the search.
-Check the docket when a needed figure is missing.
+Resolve the case with `find_cases`. In your signed-in connector, pass its
+`case_id` to `list_datasets` to see which datasets hold rows for that case.
+Use `describe_dataset` for fields, limits, and examples. With Pro, use
+`search_dataset` with the same `case_id` to read those rows. A row count can
+guide the search. Check the docket when a needed figure is missing.
 
 - For funded debt, read `capital-instruments`. Check each balance's date,
   currency and `balance_counted` flag before building a total. Use
@@ -65,15 +66,12 @@ Check the docket when a needed figure is missing.
   Check whether the case row comes from a consolidated report or a sum of
   debtor reports. Adding its component debtor rows can count the same cash
   flows twice.
-- For a recovery waterfall, start with `plan-classes` and its source links.
-  Check which plan and debtor scope each class belongs to. Read valuation,
-  liquidation analysis and projections in the disclosure statement when it
-  provides them. Keep the debtors' estimates for the plan, their hypothetical
-  chapter 7 estimates and your model assumptions in separate columns.
-  For separate elections, query `plan-class-recoveries` and select
-  `citations`. Mercer's disclosure statement estimates 38.2% for Class 3
-  holders who do not participate in the new money notes and 58.1% for
-  those who do. [Docket entry 14, page 189](https://elevenflo.com/api/search/open/077e0392-6870-4cbb-a396-bbd44991dfb7/?page=189).
+- For a recovery waterfall, use `disclosure-solicitation-events` to find the
+  disclosure statement and read the class treatment and its conditions in the
+  filing. Keep the debtors' plan estimates, hypothetical chapter 7 recoveries
+  and your model assumptions in separate columns. Mercer's disclosure
+  statement estimates 38.2% for Class 3 holders who do not participate in the
+  new money notes and 58.1% for those who do. [Docket entry 14, page 189](https://elevenflo.com/api/search/open/077e0392-6870-4cbb-a396-bbd44991dfb7/?page=189).
 - For timeline comparisons, use the petition, sale order, confirmation and
   effective dates in `cases`. Compare the same milestone across similar cases.
   A sale order dates the court's authorization. Check the docket for closing.

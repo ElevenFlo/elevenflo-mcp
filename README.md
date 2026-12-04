@@ -91,8 +91,10 @@ records or a population rather than document text: list the datasets, describe
 one before querying it, then search typed rows or aggregate them. Free can list
 and describe datasets and run aggregates that do not group by a case, firm or
 party name; reading rows requires Pro. The
-[tool catalog](docs/tool-catalog.md#structured-data) lists the public datasets;
-any other slug resolves as `unknown_dataset`.
+[tool catalog](docs/tool-catalog.md#structured-data) explains the query tools,
+and the [Datasets page](https://elevenflo.com/datasets) shows public previews.
+Call `list_datasets` in your signed-in connector to see the datasets available
+to your account.
 
 ## Boundary
 
