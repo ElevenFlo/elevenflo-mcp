@@ -187,7 +187,9 @@ returns `invalid_query` naming the position to fix.
   For court rulings, `sort_by="court_orders_first"` moves order-tagged filings
   ahead of other filings within the first ten relevance matches. This uses the
   same ten candidates for smaller limits and preserves the remaining results
-  for larger limits. Verify the operative provision on its page.
+  for larger limits. Within one case, that order search can include the full
+  text of one short matched page in each of its first two filings. Use
+  `complete_page_text` beside the page link to read the surrounding clause.
   Use `court` for one district. Its jurisdiction name (`New Jersey`), PACER ID
   (`njb`) and citation (`Bankr. D.N.J.`) select the same court. Ambiguous or
   unknown names return `invalid_court`. A filing whose docket locator names a
