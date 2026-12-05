@@ -233,8 +233,9 @@ Read pages of one document or transcript.
 
 - Inputs: `document_id` and one of `pages` (numbers and ranges such as
   `3-5,9`), `query` (a few keywords) or, for a court-audio transcript, `time`
-  (such as `12:30`); optional `max_pages` from 1 to 10 (default 3). With none
-  of the three, the first `max_pages` pages are read.
+  (an exact audio offset such as `12:30`). The optional `max_pages` ranges
+  from 1 to 10 (default 3). Omit all three inputs to read the first pages or
+  transcript turns.
 - Returns: each page's text and number, `page_count` and the `document_url`. For a numbered PDF page, `page_url` opens that page after sign-in.
   One call reads 10 pages. When `pages` names more, the first 10 in page
   order are read and `unread_pages` lists the rest that exist in the
@@ -243,9 +244,10 @@ Read pages of one document or transcript.
   all of them listed in `matched_pages`, with `has_more_matches` when more
   matched than were returned; if no page holds every keyword, the closest
   pages carry `matched_terms`. A court-audio transcript reads as numbered
-  blocks of speaker turns with `start_time` and `end_time`; a court
-  reporter's transcript reads by page, and `time` on one returns
-  `invalid_request`.
+  blocks of speaker turns with a `passage_url` and timestamps where speech is
+  aligned. When an audio offset returns `time_unverified`, read the opening
+  with `pages` or find the passage with `query`. A court reporter's transcript
+  reads by page, and `time` on one returns `invalid_request`.
 - When text is unavailable, `source_not_searchable` gives the original PDF link if ElevenFlo has a downloadable file. For a docket-only entry, it identifies the case for related-filing or hearing-transcript searches. Results from court audio should be cited as machine transcripts.
 - A document with text but no page map can be read by `query`. A page outside the document returns
   `page_not_found`; an unknown document returns a typed not-found error.
