@@ -376,7 +376,7 @@ Count and summarize records across one dataset.
   Subchapter V election, court and state, petition date, entity form and
   NAICS code from the lead petition, industry and case-type tags, petition
   creditor, asset and liability brackets with their evidence basis, stage,
-  typed outcome and document coverage. Closed facts spell absence
+  typed outcome and document coverage. Categorical fields spell absence
   as `unknown`, `missing` or `none`, so a group-by on them counts every case
   once; tag group-bys count a case once per tag and overlap.
 - `voluntary-petitions`
