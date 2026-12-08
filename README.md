@@ -92,7 +92,7 @@ one before querying it, then search typed rows or aggregate them. Free can list
 and describe datasets and run aggregates that do not group by a case, firm or
 party name; reading rows requires Pro. The
 [tool catalog](docs/tool-catalog.md#structured-data) explains the query tools,
-and the [Datasets page](https://elevenflo.com/datasets) shows public previews.
+and the [dataset catalog](https://elevenflo.com/datasets) lists the datasets by case stage. Sign in to see sample records and field definitions.
 Call `list_datasets` in your signed-in connector to see the datasets available
 to your account.
 

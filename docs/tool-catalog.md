@@ -536,7 +536,7 @@ Count and summarize records across one dataset.
 - `fees-by-professional`: cumulative requested and allowed fee economics by applicant, case, and currency; group by `firm_name` for requested fees by firm. Requested fees are not court-allowed fees. Affiliates appear separately without parent-firm consolidation, and roles may be unknown. The public `requested_amount_rejected` boolean indicates that requested economics exclude rejected documents; surviving requests in the same rollup still contribute. `allowance_note` states in plain words when allowed totals are blank, when a final basis also counts interim awards, or when combined or undated awards are left out or added unchecked. Monetary sorts require `currency_code` with `eq`; the default sort is latest filing date. `sources` identifies contributors separately for each monetary field, with availability, counts and truncation. Null provenance awaits reprojection. Order-date filters select applicants without rebasing their lifetime totals to the selected month.
 - `fee-time-entries`
 
-Browse [Datasets](https://elevenflo.com/datasets) for public previews. In
+Browse the public [dataset catalog](https://elevenflo.com/datasets). Sign in to see sample records and field definitions. In
 your signed-in connector, call `list_datasets` for the full catalog available
 to your account. Call `describe_dataset` for each dataset's fields, operations,
 limits, and example queries.
