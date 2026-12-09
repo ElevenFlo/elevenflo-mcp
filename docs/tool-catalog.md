@@ -552,16 +552,20 @@ date and docket number, and the filing's role, such as notice, adjournment
 or agenda. Pass its `document_id` to `read_document_pages` to check what the
 filing says about the setting.
 
-`ballot-class-results` uses schema `ballot-class-results.v3`. It returns one
-row per plan class on each current ballot tabulation declaration, with the
-declaration's filing date, tabulation date, voting deadline and plan on every
-row. For one declaration's class counts, group by `tabulation_id` and
-`reported_result` and count rows. `is_operative` is true only for the latest
-non-supplemental declaration for the case and plan, or the latest supplemental
-one when the plan has no other. `classes_complete` is false when the
-declaration reports classes that are not rows. A declaration with no class row
-does not appear. These class rows are what the declaration reports; they are
-not canonical plan votes.
+`ballot-class-results` returns one row per class and reported scope on each
+current ballot tabulation declaration. The operative flag selects a declaration
+for the case and plan, prioritizing final declarations, then non-supplemental
+declarations, then more recent filings. All rows from the selected declaration
+share the flag, including alternate counting scenarios for the same ballots.
+Use `case_id`, `class_number` and `is_operative=true` to retrieve the class's
+reported results. Compare `scope_key` within each `tabulation_id` and cite
+`document_url` and `source_page`. Grouping by `tabulation_id`, `scope_key` and
+`reported_result` counts reported tallies by scope. For a class count or vote
+total, use a consistent scenario and check for overlapping debtor and case-wide
+totals. `classes_complete` describes coverage of the classes in the filing.
+Declarations with no captured class have no row. Acceptance percentages can
+be calculated from the tally. Select `source_tally_note` for any documented
+discrepancy in the filing's table.
 
 ## Requests to ElevenFlo
 
