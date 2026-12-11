@@ -554,10 +554,13 @@ filing says about the setting.
 
 `ballot-class-results` returns one row per class and reported scope on each
 current ballot tabulation declaration. The operative flag selects a declaration
-for the case and plan. A supplemental declaration that omits a class an
+for each version of the case's plan. A supplemental declaration that omits a class an
 earlier declaration reports adds to it and ranks last; otherwise final
-declarations rank first, then more recent filings. All rows from the selected declaration
-share the flag, including alternate counting scenarios for the same ballots.
+declarations rank first, then more recent filings. A declaration on a later
+version of the plan replaces one on an earlier version, or only the results it
+reports again when it supplements it and omits some classes. A case that
+confirmed several plans keeps a declaration for each. Alternate counting
+scenarios for the same ballots can share the flag.
 Use `case_id`, `class_number` and `is_operative=true` to retrieve the class's
 reported results. Compare `scope_key` within each `tabulation_id` and cite
 `document_url` and `source_page`. Grouping by `tabulation_id`, `scope_key` and
