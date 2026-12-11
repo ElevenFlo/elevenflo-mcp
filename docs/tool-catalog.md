@@ -555,7 +555,8 @@ filing says about the setting.
 `ballot-class-results` returns one row per class and reported scope on each
 current ballot tabulation declaration. The operative flag selects a declaration
 for each version of the case's plan. A supplemental declaration that omits a class an
-earlier declaration reports adds to it and ranks last; otherwise final
+earlier declaration reports, or reports no vote on it, adds to it and ranks
+last, and its votes on other classes replace the earlier ones; otherwise final
 declarations rank first, then more recent filings. A declaration on a later
 version of the plan replaces one on an earlier version, or only the results it
 reports again when it supplements it and omits some classes. A case that
