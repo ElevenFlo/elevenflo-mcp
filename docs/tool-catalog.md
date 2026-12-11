@@ -314,10 +314,13 @@ Call this before you query an unfamiliar dataset.
 
 - Inputs: `dataset`, a name returned by `list_datasets`; optional `fields`,
   up to 60 field names.
-- Returns: what one row is, `as_of`, `complete_since`, `grade`,
-  `cases_covered`, caveats, one `fields` table and example calls. Each field
-  row gives its name, type, unit, `fill` (the share of rows that hold a
-  value), allowed values, the filter operators it accepts and its meaning.
+- Returns: what one row is, `as_of`, `complete_since`, `coverage` (the
+  population, date basis and what an empty result means), `grade`,
+  `cases_covered`, `edition` (for national filing editions), `market_screen`
+  (accepted case or cross-case filter combinations), caveats, one `fields`
+  table and example calls. Each field row gives its name, type, unit, `fill`
+  (the share of rows that hold a value), allowed values, the filter operators
+  it accepts, its meaning and `metrics` (the aggregate functions it supports).
   Overview `extra_filters` groups filter-only names that share a definition.
   Pass a filter name as `fields` for its individual definition. `sort` and
   `facets` list the fields that sort and facet.
@@ -331,10 +334,14 @@ Call this before you query an unfamiliar dataset.
   select and group like the dataset's own fields; pass one as `fields` for its
   full row.
 - A filter has one name, the one `describe_dataset` lists; there
-  are no aliases. Sale-process dates filter on `latest_source_date_filed` and
-  fees-by-professional on `latest_date_filed`. Calendar-date ranges support
-  `eq`, `gt`, `lt`, `gte`, `lte`, and `between`; numeric ranges support
-  `gte`, `lte`, and `between`. `exists` tests whether a value is stated.
+  are no aliases. Requests using a mapped retired dataset or field name return
+  its current replacement (and `field_replacements` when mixed with current
+  fields in `describe_dataset`); other unknown names return closest matches.
+  Sale-process dates filter on
+  `latest_source_date_filed` and fees-by-professional on `latest_date_filed`.
+  Calendar-date ranges support `eq`, `gt`, `lt`, `gte`, `lte`, and `between`;
+  numeric ranges support `gte`, `lte`, and `between`. `exists` tests whether a
+  value is stated.
 
 ### `search_dataset`
 
@@ -364,6 +371,10 @@ Count and summarize records across one dataset.
   `sort`, and a `limit` of up to 1,000 groups. A date field groups by a
   time bucket and a number field by a fixed `width`. A metric's own `where`
   counts only the rows it matches, so two metrics in one call give a rate.
+  Check each field's `metrics` column in `describe_dataset`: point-in-time
+  balances, cumulative totals and raw operating-report filing amounts reject
+  `sum`, and other filing-level datasets (such as `fee-applications`) can still
+  hold overlapping filings that should not be summed blindly.
 - Returns: `columns` once, then one array per group: the group fields, each
   metric and, for a field metric, `<metric>_n`, the rows that held a value.
   `<metric>_is_floor` marks a sum that leaves out amounts the documents do not
@@ -379,6 +390,10 @@ Count and summarize records across one dataset.
   typed outcome and document coverage. Categorical fields spell absence
   as `unknown`, `missing` or `none`, so a group-by on them counts every case
   once; tag group-bys count a case once per tag and overlap.
+- `business-bankruptcy-filings`: nationwide original commercial and
+  restructuring debtor filings since October 1, 2007 from the federal archive
+  and RECAP dockets, with `edition` cutoff totals and `case_id` links to
+  tracked ElevenFlo cases.
 - `voluntary-petitions`
 - `top-unsecured-creditors`
 - `capital-instruments`
@@ -386,8 +401,10 @@ Count and summarize records across one dataset.
 - `capital-parties`
 - `capital-links`
 - `dip-facilities`
-- `dip-orders`
-- `dip-cash-flow-budgets`
+- `dip-orders`: entered DIP and cash collateral orders, including earlier
+  orders, with `facility_ids` linking to `dip-facilities`.
+- `dip-cash-flow-budgets`: weekly cash forecasts filed for DIP financing or
+  cash collateral, with `facility_ids` linking to `dip-facilities`.
 - `dip-milestones`
 - `committees`: one row per official committee with its current roster.
   `notices` lists every appointment notice with the roster that notice states,
@@ -404,7 +421,9 @@ Count and summarize records across one dataset.
 - `codebtors`: one codebtor a debtor lists on Schedule H. Filter
   `codebtor_is_case_debtor` to `true` for codebtors whose name matches one
   debtor on the case's roster; `false` does not show a codebtor is outside
-  the group.
+  the group. `linked_obligation_count` counts distinct confirmed obligations
+  linked to the row; query `codebtor-obligations` with `case_id` to inspect the
+  linked Schedule D, E/F or G references.
 - `codebtor-obligations`: one schedule reference of one Schedule H row, joined
   to the Schedule D or E/F claim or Schedule G contract the same filing
   supports. `case_id` is required. `link_status` says how far the filing
@@ -448,9 +467,25 @@ Count and summarize records across one dataset.
 - `rule-2019-statements`
 - `rule-2019-memberships`
 - `rule-2019-positions`
-- `monthly-operating-reports`
-- `monthly-operating-report-periods`
-- `monthly-operating-report-case-periods`
+- `bond-fund-holdings`: registered fund holdings in identified bonds. Filter by
+  `case_id`, or screen across cases with `series_id` and a bounded
+  `report_date` period.
+- `bond-manager-positions`: reported bond principal and marks by adviser.
+  Filter by `case_id`, or screen across cases with `adviser_crd` and a bounded
+  `report_date` period.
+- `bond-rule-2019-coverage`: court-disclosed bond positions alongside nearby
+  registered-fund positions where adviser identity matches. Filter by
+  `case_id`, or screen across cases with `adviser_crd` and a bounded
+  `filing_date` period.
+- `monthly-operating-report-case-periods` and `monthly-operating-report-periods`:
+  amendment-adjusted monthly operating report panels by case or reporting
+  subject. Use `monthly-operating-report-case-periods` for case-wide flow sums
+  (such as `disbursements_usd`), or sum within one `subject_scope` on
+  `monthly-operating-report-periods`. Read cash balances at a specific
+  reporting month rather than summing balances across months.
+- `monthly-operating-reports`: one row per filed monthly operating report,
+  including amended and overlapping filings. Use for filing-level inspection
+  and counts rather than summing amounts across filings.
 - `monthly-operating-report-coverage`
 - `keip-kerp`
 - `asset-sales`
@@ -483,9 +518,25 @@ Count and summarize records across one dataset.
   the request was unopposed.
 - `disclosure-solicitation-events`
 - `ballot-class-results`
-- `post-confirmation-reports`
-- `post-confirmation-report-quarters`
-- `post-confirmation-report-case-quarters`
+- `plans`, `plan-classes` and `plan-class-recoveries`: current Chapter 11 plan
+  terms, per-class impairment and voting evidence, and published class recovery
+  outcomes.
+- `plan-class-recovery-forecasts`: source-reviewed class recovery estimates
+  tied to a specific filed plan version in a disclosure statement (`case_id`
+  required).
+- `plan-financial-exhibits`: valuations, liquidation analyses, financial
+  projections, sources and uses, and security terms in operative plan exhibits.
+  Filter by `case_id`, or screen across cases with `exhibit_type` or `metric`
+  and a bounded `date_filed` period.
+- `post-confirmation-report-case-quarters` and `post-confirmation-report-quarters`:
+  amendment-adjusted post-confirmation panels by case or reporting subject. Use
+  `post-confirmation-report-case-quarters` for case-level totals, and check
+  `multi_quarter_start` to select nonoverlapping intervals before summing
+  current-quarter flows. Do not sum cumulative since-effective totals across
+  quarters.
+- `post-confirmation-reports`: one row per filed post-confirmation report,
+  including earlier and supplemental versions. Use for filing-level inspection
+  and counts rather than summing amounts across filings.
 - `post-confirmation-report-coverage`
 - `post-confirmation-plan-comparison`
 - `conversions-dismissals-closures`: court orders converting, dismissing or
@@ -526,15 +577,26 @@ Count and summarize records across one dataset.
   in a case, with its lifecycle status, the application and order it rests on,
   each objection, withdrawal and order in `lifecycle_events`, and stated rate
   tiers. Proposed is not approved; a status comes from an entered order.
-- `professional-retention-rates`: one row per stated rate tier. Compare like
-  with like: filter `band`, `period=hour` and `currency_code`, and filter
+- `professional-retention-rates`: one row per stated rate tier of an engagement
+  in `professional-retentions`, linked by `retention_engagement_id`. Compare
+  like with like: filter `band`, `period=hour` and `currency_code`, and filter
   `basis`, because a requested rate is not an approved one. Filter
   `application_date_filed` for engagements applied for in a period, and select
   `source_pages` for the filed page of a tier.
-- `fee-applications`
-- `fee-decisions`
-- `fees-by-professional`: cumulative requested and allowed fee economics by applicant, case, and currency; group by `firm_name` for requested fees by firm. Requested fees are not court-allowed fees. Affiliates appear separately without parent-firm consolidation, and roles may be unknown. The public `requested_amount_rejected` boolean indicates that requested economics exclude rejected documents; surviving requests in the same rollup still contribute. `allowance_note` states in plain words when allowed totals are blank, when a final basis also counts interim awards, or when combined or undated awards are left out or added unchecked. Monetary sorts require `currency_code` with `eq`; the default sort is latest filing date. `sources` identifies contributors separately for each monetary field, with availability, counts and truncation. Null provenance awaits reprojection. Order-date filters select applicants without rebasing their lifetime totals to the selected month.
-- `fee-time-entries`
+- `professional-retention-fee-terms`: one row per monthly, fixed, transaction
+  or contingent compensation term stated in a retention filing, linked to
+  `professional-retentions` by `retention_engagement_id`.
+- `fee-applications`: filed fee applications and monthly fee statements, with
+  `retention_engagement_id` and `retention_engagement_ids` linking to
+  `professional-retentions`.
+- `fee-decisions`: court fee-order decisions linked to active fee applications
+  by `fee_application_id`.
+- `fees-by-professional`: cumulative requested and allowed fee economics by applicant, case, and currency; group by `firm_name` for requested fees by resolved applicant entity (affiliated entities stay separate), or by `professional_family` to group a firm's affiliates together. Requested fees are not court-allowed fees, and roles may be unknown. The public `requested_amount_rejected` boolean indicates that requested economics exclude rejected documents; surviving requests in the same rollup still contribute. `allowance_note` states in plain words when allowed totals are blank, when a final basis also counts interim awards, or when combined or undated awards are left out or added unchecked. Monetary sorts require `currency_code` with `eq`; the default sort is latest filing date. `sources` identifies contributors separately for each monetary field, with availability, counts and truncation. Null provenance awaits reprojection. Order-date filters select applicants without rebasing their lifetime totals to the selected month.
+- `fee-timekeepers`: named timekeeper billing rows linked to their application
+  by `fee_application_id`.
+- `fee-time-entries`: line-level billing entries, with `fee_application_ids`
+  listing every linked application where an entry appears in more than one
+  filing.
 
 Browse the public [dataset catalog](https://elevenflo.com/datasets). Sign in to see sample records and field definitions. In
 your signed-in connector, call `list_datasets` for the full catalog available
