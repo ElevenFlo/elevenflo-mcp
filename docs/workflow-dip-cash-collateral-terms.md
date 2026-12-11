@@ -78,7 +78,7 @@ Document links use your ElevenFlo account and document access.
   `amended_by_facility_keys`, `part_of_facility_keys`,
   `on_lends_facility_keys`). Do not add a case's facility rows into a total:
   `cases` carries the case totals in `dip_commitment_usd`, `dip_new_money_usd`
-  and `dip_rollup_usd`. Proposed amounts from separate documents can be
+  and `dip_roll_up_amount_usd`. Proposed amounts from separate documents can be
   alternatives. Amounts do not measure cash funded, and a later amendment or
   termination can change them.
 - Document text can be incomplete or still processing. Check
