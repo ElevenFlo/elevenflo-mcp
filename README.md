@@ -143,6 +143,8 @@ Client setup: [Claude Code](docs/client-claude-code.md) ·
 [Codex CLI](docs/client-codex-cli.md) ·
 [ChatGPT](docs/client-chatgpt.md) ·
 [Harvey](docs/client-harvey.md) ·
+[Microsoft 365 Copilot](docs/client-microsoft-365-copilot.md) ·
+[Gemini](docs/client-gemini.md) ·
 [Other clients](docs/client-other.md)
 
 Claude users can start from the
