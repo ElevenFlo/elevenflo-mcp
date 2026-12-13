@@ -34,3 +34,6 @@ the [Claude Desktop page](client-claude-desktop.md) covers the custom-connector
 fallback. ChatGPT users should start with the
 [published ChatGPT listing](https://chatgpt.com/plugins/elevenflo)
 unless using Developer Mode for a private or organization-managed connection.
+Harvey users can connect through
+[Harvey's Connector Library](https://www.harvey.ai/platform/connector-library)
+(see the [Harvey page](client-harvey.md)).
