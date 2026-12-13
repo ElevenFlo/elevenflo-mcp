@@ -58,7 +58,12 @@ relevant terminal notice rather than relying on a projected date.
   `document_type_tags`, inclusive `date_filed_from`/`date_filed_to` dates, up to
   25 positive `docket_entry_numbers` or an inclusive
   `docket_entry_number_from`/`docket_entry_number_to` range (one bound alone is
-  open-ended; the list and the range cannot be combined), and an opaque
+  open-ended; the list and the range cannot be combined),
+  `include_filing_availability` (`true` to add a top-level
+  `filing_availability` list of filing statuses; requires 1 to 25 exact
+  `docket_entry_numbers` in one case with no `cursor`),
+  `filing_court_file_ids` (up to 50 numeric court file IDs selecting documents
+  and attachments when checking filing availability), and an opaque
   `cursor` from the preceding page.
   A cursor is valid only with the same filters. Dates describe filing dates,
   not independently verified entry or signature dates.
@@ -173,8 +178,9 @@ example `"cash collateral" AND (objection OR NOT interim)`. A malformed query
 returns `invalid_query` naming the position to fix.
 
 - Inputs: `query`; optional `content_type` (`filing`, the default, or
-  `transcript`), `case_id`, filing-only `court` and `document_type_tags`, inclusive
-  `date_filed_from`/`date_filed_to` dates, and `limit` from 1 to 25.
+  `transcript`), `case_id`, filing-only `court`, `document_type_tags` and
+  `sort_by` (`newest`, the default, `relevance`, or `court_orders_first`),
+  inclusive `date_filed_from`/`date_filed_to` dates, and `limit` from 1 to 25.
 - Returns: document rows with `document_id`, `document_url`, case,
   `docket_text` (the court's docket text in full), `docket_entry_number`, date
   and a matching excerpt. A numbered PDF excerpt includes its physical
@@ -329,10 +335,11 @@ Call this before you query an unfamiliar dataset.
   names as `fields` to get their rows; that response holds the dataset, its
   title, what one row is and the rows asked for, in the order asked.
 - `case_fields` lists the case facts shared by the bankruptcy datasets other than `cases`
-  (chapter, court, judge, petition date, size ranges and the like) with each
-  one's type and its allowed values when the list is short. They filter,
-  select and group like the dataset's own fields; pass one as `fields` for its
-  full row.
+  (chapter, court, judge, petition date, industry and case-type tags, size ranges
+  and the like) with each one's type and its allowed values when the list is
+  short. They filter, select and group like the dataset's own fields (`judge`
+  supports `contains` as well as exact matches, and list fields support
+  `exists`); pass one as `fields` for its full row.
 - A filter has one name, the one `describe_dataset` lists; there
   are no aliases. Requests using a mapped retired dataset or field name return
   its current replacement (and `field_replacements` when mixed with current
@@ -340,8 +347,8 @@ Call this before you query an unfamiliar dataset.
   Sale-process dates filter on
   `latest_source_date_filed` and fees-by-professional on `latest_date_filed`.
   Calendar-date ranges support `eq`, `gt`, `lt`, `gte`, `lte`, and `between`;
-  numeric ranges support `gte`, `lte`, and `between`. `exists` tests whether a
-  value is stated.
+  numeric ranges support `gt`, `lt`, `gte`, `lte`, and `between`. `exists` tests
+  whether a value (or list element) is stated.
 
 ### `search_dataset`
 
@@ -456,6 +463,9 @@ Count and summarize records across one dataset.
   `codebtor_own_amount_agrees` whether both debtors state one amount.
   `scheduled_debtor_stated_role` and `codebtor_stated_role` carry
   `borrower` or `guarantor` only where a debtor's own row prints it.
+- `scheduled-claims`: one scheduled claim a debtor lists on Schedule D (secured)
+  or Schedule E/F (priority and general unsecured), with creditor name, stated
+  amount, contingent/unliquidated/disputed flags and source citations.
 - `sofa-disclosures`: one answer to a Statement of Financial Affairs
   (Official Form 207) question, with its `disclosure_type`, party, amount, dates
   and the source text that states it. An aggregate needs `case_id`.
@@ -488,6 +498,10 @@ Count and summarize records across one dataset.
   and counts rather than summing amounts across filings.
 - `monthly-operating-report-coverage`
 - `keip-kerp`
+- `keip-kerp-terms`: one filed, page-supported payout trigger or payment
+  condition of a KEIP or KERP program (`program_id` links to `keip-kerp`),
+  separating `requested`, `authorized`, `earned` and `paid` stages and recording
+  how the court order treated each requested term.
 - `asset-sales`
 - `case-assets`
 - `contract-treatment-events`
@@ -595,8 +609,8 @@ Count and summarize records across one dataset.
 - `fee-timekeepers`: named timekeeper billing rows linked to their application
   by `fee_application_id`.
 - `fee-time-entries`: line-level billing entries, with `fee_application_ids`
-  listing every linked application where an entry appears in more than one
-  filing.
+  listing (and filterable by) every linked application UUID where an entry
+  appears in more than one filing.
 
 Browse the public [dataset catalog](https://elevenflo.com/datasets). Sign in to see sample records and field definitions. In
 your signed-in connector, call `list_datasets` for the full catalog available
