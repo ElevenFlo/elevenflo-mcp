@@ -37,9 +37,9 @@ Run `search_document_pages` first, then read only the pages it returns with
 
 ## Rate limit exceeded
 
-Wait for the retry interval stated in the error before your client calls the
-tool again. Reduce parallel calls and stop repeated retries while the limit is
-active. Reconnecting does not reset the rate limit.
+Wait for the `retry_after_seconds` interval stated in the error before your
+client calls the tool again. Reduce parallel calls and stop repeated retries
+while the limit is active. Reconnecting does not reset the rate limit.
 
 ## Monthly credits exhausted
 
@@ -49,8 +49,14 @@ Free includes 200 credits a month, reset on the first of the month;
 [Pro](https://elevenflo.com/pricing) includes 10,000, with a rolling 24-hour
 limit of 2,000. **Settings → Usage** shows the remaining balance.
 
-When a limit is reached, the error says when more credits become available, for
-example "More become available at 2:38 PM ET on Oct 15 (18:38 UTC)." Your client
-should pass this on rather than retry. Reconnecting does not add credits. If the
-error persists after that time, contact support with the tool name, error code
-and time of the failed call.
+When a limit is reached, the error states when more credits become available,
+for example "More become available at 2:38 PM ET on Oct 15 (18:38 UTC)," and
+includes direct links to
+[Settings → Usage](https://elevenflo.com/account-info/usage) and
+[Pricing](https://elevenflo.com/pricing). Clients that expose
+`show_plan_and_credits` can also read the current plan and balance without
+spending credits; if your published client snapshot omits that tool, check
+**Settings → Usage** directly. Your client should pass the recovery details on
+rather than retry. Reconnecting does not add credits. If the error persists
+after that time, contact support with the tool name, error code and time of the
+failed call.
