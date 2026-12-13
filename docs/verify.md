@@ -2,6 +2,8 @@
 
 In a client with an MCP prompt picker, select **Brief a Chapter 11 case** (`case_brief`). Enter a debtor name or case number and the question you need answered. Leave the question blank for a docket brief. Leaving both fields blank opens the FTX Trading Ltd. example. Review the question and send it in the same conversation.
 
+To compare terms across cases instead of briefing one debtor, select **Compare Chapter 11 precedents** (`precedent_screen`) with an optional topic (for example DIP roll-up ratios, 363 asset sales or plan recoveries) and criteria. Free accounts can run grouped counts; named dataset rows require Pro.
+
 You can also copy this question into a connected assistant:
 
 ```text

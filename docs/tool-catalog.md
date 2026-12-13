@@ -708,7 +708,9 @@ Free includes 200 MCP credits per calendar month, with no daily limit.
 Pro includes 10,000 per calendar month and 2,000 per rolling 24 hours. Agents
 without an account buy prepaid tabs of 100 credits for USD 5.00; see
 [Pay as an agent](https://elevenflo.com/docs/mcp/agent-purchases). All clients
-share the account balance and its 120-request-per-minute limit. Monthly balances
+share the account balance and its 120-request-per-minute limit; temporary bursts
+return a `rate_limit_exceeded` error with `retry_after_seconds` and are separate
+from monthly or rolling 24-hour credit limits. Monthly balances
 reset at 00:00 UTC on the first of the month; Pro's rolling capacity recovers as
 usage ages past 24 hours. A result that exceeds remaining capacity, or the caller's
 `elevenflo/max_credits` request budget, is withheld and not charged. Every
@@ -729,7 +731,9 @@ Show the connected account's plan and MCP credits.
   supports MCP Apps shows the result as a panel in the conversation; any other
   client receives the same fields as text.
 - Limits: a prepaid tab holds a balance but no plan, so the tool is not
-  offered to one.
+  offered to one. If a published client snapshot omits `show_plan_and_credits`,
+  credit-limit and plan-entitlement errors link directly to your usage or
+  pricing page on elevenflo.com instead of suggesting the tool.
 
 Website document access has a separate rolling-day budget of 75 distinct
 documents on Pro. Free accounts keep their monthly download allowance instead.
