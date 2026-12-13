@@ -30,8 +30,8 @@ claude mcp get elevenflo
 
 Claude (web and desktop) can connect from the
 [ElevenFlo listing in Claude's connector directory](https://claude.ai/directory/connectors/elevenflo).
-Other clients, including Codex CLI and ChatGPT, are covered in the client setup
-pages linked below.
+Other clients, including ChatGPT, Harvey and Codex CLI, are covered in the
+client setup pages linked below.
 
 ## Authentication
 
@@ -74,10 +74,11 @@ user asks. The live `tools/list` response and the
 below are the shape of it.
 
 **Cases and dockets.** Resolve a chapter 11 case by debtor identity and browse
-its docket. Save monitors (a watched case, or market filters such as chapter,
-state, status and asset class) and read what changed for them, or for named
-cases, from a resumable cursor that also delivers corrections and removals.
-Zero updates does not prove an inactive docket.
+its docket. On Pro, save monitors (a watched case, or market filters such as
+chapter, state, status and asset class) and read what changed for them; on both
+Free and Pro, read updates for named cases from a resumable cursor that also
+delivers corrections and removals. Zero updates does not prove an inactive
+docket.
 
 **Documents and transcripts.** Search court documents and hearing transcripts
 (court reporters' filed transcripts and machine transcriptions of court audio)
@@ -115,7 +116,7 @@ account with a verified email address and an MCP-compatible client.
 Metered calls use MCP credits based on returned records and content bytes.
 Checking the plan and credit balance, requesting coverage and sending feedback are unmetered. Free includes 200 per calendar month with no daily limit;
 Pro includes 10,000 per month and 2,000 per rolling day. Clients share the account's
-120 requests per minute. See the [credit formula](https://elevenflo.com/docs/mcp/tool-catalog#credits)
+rate limit (120 requests per minute on Free, 300 on Pro). See the [credit formula](https://elevenflo.com/docs/mcp/tool-catalog#credits)
 and current account balances. Failed calls are not charged.
 
 ## Documentation

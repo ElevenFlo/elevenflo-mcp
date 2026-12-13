@@ -1,6 +1,6 @@
 # ElevenFlo
 
-Search U.S. Chapter 11 dockets, read court filings and hearing transcripts, and compare financing terms, claims, plans and professional fees.
+Search U.S. chapter 11 dockets, read court filings and hearing transcripts, and compare financing terms, claims, plans and professional fees.
 
 ## ElevenFlo MCP
 
@@ -14,9 +14,10 @@ ElevenFlo MCP is a hosted remote MCP server over Streamable HTTP.
 - Pay as an agent (prepaid credits, no account): https://elevenflo.com/docs/mcp/agent-purchases
 - Safety and verification: https://elevenflo.com/docs/mcp/workflows/safety-and-verification
 - Markdown source mirror: https://github.com/ElevenFlo/elevenflo-mcp/tree/main/docs
-- Per-client setup anchors: https://elevenflo.com/docs/mcp/setup#claude-code (also #claude-desktop, #codex-cli, #chatgpt, #microsoft-365-copilot, #gemini, #other)
+- Per-client setup anchors: https://elevenflo.com/docs/mcp/setup#claude-code (also #claude-desktop, #codex-cli, #chatgpt, #harvey, #microsoft-365-copilot, #gemini, #other)
 - ChatGPT plugin listing: https://chatgpt.com/plugins/elevenflo
 - Claude connector directory listing: https://claude.ai/directory/connectors/elevenflo
+- Harvey connector library: https://www.harvey.ai/platform/connector-library
 - Chapter 11 case coverage: https://elevenflo.com/docs/data/chapter-11-case-coverage
 - Product: https://elevenflo.com/product
 - Pricing: https://elevenflo.com/pricing
@@ -45,4 +46,4 @@ Use `find_cases` to identify a case and `list_docket_entries` to read its docket
 
 For comparisons across cases, use `list_datasets` and `describe_dataset` to check the available fields and coverage. Free accounts can run aggregates without grouping by case, firm or party name. Reading individual dataset rows requires Pro.
 
-Signed-in users can manage their own monitors and follow case updates. At the user’s request, `request_coverage` sends ElevenFlo staff a request for a missing case or filing, and `submit_feedback` sends a problem report. Court filings and dockets remain read-only.
+Pro users can manage saved monitors and follow monitor updates; both Free and Pro accounts can check recent updates for named cases. At the user’s request, `request_coverage` sends ElevenFlo staff a request for a missing case or filing, and `submit_feedback` sends a problem report. Court filings and dockets remain read-only.

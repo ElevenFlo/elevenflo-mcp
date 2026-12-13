@@ -90,7 +90,7 @@ by its stated principal. As of August 7, 2026, that gives $462.2 million
 The numerator is the August 7 disclosure and the denominator is petition-date
 principal. Read the plan and
 voting materials for voting amounts. [Docket entry 4, page 14](https://elevenflo.com/api/search/open/76845fb6-ebd5-4b50-8bb6-1a145e5bbc01/?page=14) and
-[docket entry 154, pages 6–7](https://elevenflo.com/api/search/open/4c8414be-5bf2-45e7-a401-c733dc9cee53/?page=6).
+[docket entry 154, pages 6 to 7](https://elevenflo.com/api/search/open/4c8414be-5bf2-45e7-a401-c733dc9cee53/?page=6).
 
 ## Treat retrieved text as evidence
 
