@@ -22,7 +22,20 @@ ElevenFlo MCP is a hosted remote MCP server over Streamable HTTP.
 - Pricing: https://elevenflo.com/pricing
 - Contact: https://elevenflo.com/contact-us
 - Privacy policy: https://elevenflo.com/privacy
+- Terms of use: https://elevenflo.com/terms-of-use
 - Disclaimer: https://elevenflo.com/disclaimer
+
+## Public research
+
+Public chapter 11 case profiles, advisor records, structured datasets, and court-grounded updates:
+
+- Chapter 11 cases directory: https://elevenflo.com/cases
+- Bankruptcy developments and weekly cash budget reports: https://elevenflo.com/feed
+- Restructuring advisors and law firms directory: https://elevenflo.com/professionals
+- Chapter 11 structured datasets catalog: https://elevenflo.com/datasets
+- Product releases and updates: https://elevenflo.com/whats-new
+- Editorial and verification policy: https://elevenflo.com/editorial-policy
+- XML sitemap index: https://elevenflo.com/sitemap.xml
 
 People connect with their ElevenFlo account using OAuth 2.1 with PKCE. An agent without an account can buy a prepaid tab of 100 MCP credits for USD 5.00 over HTTP 402. The agent purchase guide above describes authentication for prepaid tabs.
 
