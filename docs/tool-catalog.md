@@ -118,7 +118,9 @@ as a resumable feed. It reads; it does not schedule checks or send
 notifications.
 
 - Inputs: optional `monitor_ids` (from `list_monitors`) or one to 25 `case_ids`,
-  never both; with neither it reads every saved monitor. Resolve a named case
+  never both; with neither it reads every saved monitor. Passing `case_ids`
+  works on Free and Pro; reading saved monitors (`monitor_ids` or omitting both
+  ID lists) requires Pro. Resolve a named case
   with `find_cases` first. Optional `since` is an ISO-8601 timestamp within the
   last 90 days for the first call; it defaults to seven days ago. `limit` is 1
   to 50. Optional `cursor` continues or resumes; omit `since` with it.
