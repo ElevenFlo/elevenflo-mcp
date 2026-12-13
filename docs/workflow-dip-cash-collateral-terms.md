@@ -123,6 +123,14 @@ whether a roll-up exists (`effective`, `on_final_order`, `requested_only`,
 A population filtered to three `stated` monetary fields is not a denominator
 for roll-up incidence.
 
+`interim_to_final_changes` lists only mutually stated typed fields (amounts,
+maturity, spread, floor, default rate, OID and fees) whose values differed
+between the last interim order and first final order. An empty list does not
+establish that nothing changed: withdrawn roll-up requests, carve-out
+revisions and qualitative relief changes can appear only in the narrative or
+order text. Check `roll_up_terms_text` and the operative clauses of the final
+order before reporting no change.
+
 ## Refresh a comparison in your client
 
 Save the dated query response and verified document and page references beside each
