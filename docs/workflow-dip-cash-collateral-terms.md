@@ -158,6 +158,7 @@ and includes 10,000 credits. See [pricing](https://elevenflo.com/pricing).
 
 Set up [ChatGPT](https://elevenflo.com/docs/mcp/setup#chatgpt),
 [Claude Desktop](https://elevenflo.com/docs/mcp/setup#claude-desktop),
+[Harvey](https://elevenflo.com/docs/mcp/setup#harvey),
 [Claude Code](https://elevenflo.com/docs/mcp/setup#claude-code) or
 [Codex CLI](https://elevenflo.com/docs/mcp/setup#codex-cli), then use this
 prompt. To reproduce the table, name the three orders in place of one case.

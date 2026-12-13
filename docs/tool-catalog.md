@@ -136,8 +136,8 @@ notifications.
   edited, added or deleted the cursor returns `monitor_changed`: call again
   without `cursor` for a fresh snapshot. `watched` and `triggers` were removed:
   omit `watched` to read all your monitors, and set `topics` on a monitor with
-  `save_monitor` instead of `triggers`. Monitor scopes need a signed-in user;
-  market monitors need Pro.
+  `save_monitor` instead of `triggers`. Saved monitor scopes require a
+  signed-in Pro user; passing `case_ids` works on Free and Pro.
 
 ### `save_monitor`
 
@@ -150,8 +150,10 @@ Save a monitor for the connected user, or edit one by `monitor_id`.
   `name`, and `topics` to narrow publication topics such as `sale`.
 - Returns: the monitor and a 28-day dry run: publications it matches and those
   left out because a fact a filter needs is unknown.
-- Limits: Free accounts hold five case watches; market monitors need Pro, up
-  to 20. An edit keeps the id and makes earlier cursors return `monitor_changed`.
+- Limits: Creating or editing saved monitors through MCP requires Pro (up to 20
+  market monitors). Free accounts can track one case on elevenflo.com and read
+  named cases through `list_case_updates` with `case_ids`. An edit keeps the id
+  and makes earlier cursors return `monitor_changed`.
 
 ### `list_monitors`
 
