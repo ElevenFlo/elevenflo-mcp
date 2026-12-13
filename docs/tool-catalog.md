@@ -83,7 +83,7 @@ relevant terminal notice rather than relying on a projected date.
   `docket_entry_number` or `court_locator` only where its own value differs
   from the entry's; a field it omits is the entry's. An empty first
   page carries `coverage_note`, which says whether the filters excluded recorded
-  entries or none are recorded in that window, the case's coverage source, and
+  entries or none are recorded in that window. It also says
   whether the docket is known to be incomplete or its completeness is unknown.
 - Court locator: each entry and document can carry `court_locator`: the court
   `citation` (`Bankr. D. Del., No. 22-11068, ECF No. 512`; adversary and
