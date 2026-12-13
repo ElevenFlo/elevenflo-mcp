@@ -128,7 +128,7 @@ maturity, spread, floor, default rate, OID and fees) whose values differed
 between the last interim order and first final order. An empty list does not
 establish that nothing changed: withdrawn roll-up requests, carve-out
 revisions and qualitative relief changes can appear only in the narrative or
-order text. Check `roll_up_terms_text` and the operative clauses of the final
+order text. Check `roll_up_terms` and the operative clauses of the final
 order before reporting no change.
 
 ## Refresh a comparison in your client
