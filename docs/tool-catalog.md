@@ -49,10 +49,16 @@ structured dataset.
 
 ### `find_professionals`
 
-Resolve a restructuring professional or advisory firm by name or known alias to
-obtain a canonical `entity_id` for `get_professional_profile` or fee datasets.
-Includes public professionals with court-filed roles and active firms with case
-evidence.
+Find a restructuring professional or advisory firm by name or known alias.
+Results include professionals with court-filed roles and active firms with case
+evidence. For a person, pass `entity_id` to `get_professional_profile` as
+`person_entity_id`.
+
+For billing research, filter `fee-timekeepers` by `timekeeper_name` or
+`organization_name` using `contains`. Check the case and firm before attributing
+hours to someone with a similar name. Where a dataset exposes
+`professional_entity_id`, that field uses a separate identifier from the
+numeric profile ID.
 
 - Inputs: required `query` (1 to 128 characters, at least two letters or
   digits), optional `kind` (`person` or `firm`), optional `case_id` from
