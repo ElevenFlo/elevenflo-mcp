@@ -44,7 +44,8 @@ pooled associate benchmark across the two cases. The 22 rows total
   "dataset": "fee-timekeepers",
   "where": [
     {"field": "case_id", "op": "in", "value": [110, 2115]},
-    {"field": "organization_name", "op": "contains", "value": "Morrison & Foerster"},
+    {"field": "professional_family", "op": "eq", "value": "Morrison & Foerster"},
+    {"field": "retained_by", "op": "eq", "value": "ucc"},
     {"field": "application_type", "op": "eq", "value": "monthly"},
     {"field": "currency_code", "op": "eq", "value": "USD"},
     {"field": "period_start_date", "op": "between", "value": ["2026-05-01", "2026-05-31"]},
@@ -66,7 +67,11 @@ pooled associate benchmark across the two cases. The 22 rows total
 
 Divide `higher_rate_hours` by `hours_billed` for the share at or above
 the threshold. Check for missing or combined printed rates before attributing
-the rest to lower rates.
+the rest to lower rates. To compare multiple firms across debtor and committee
+engagements in one call, filter `professional_family` with `op: "in"`
+alongside `liabilities_range` and group by `professional_family`,
+`retained_by` and `title_band` on Pro (or by `retained_by` and `title_band`
+on Free).
 
 ## Check the calculation
 
@@ -121,9 +126,10 @@ fees per matched hour and the excluded rows and hours for each rate.
 Flag missing rates and overlapping periods. On Free, give a pooled summary
 by title band and court.
 
-On Pro, compare named firms by case. Verify roles in professional-retentions.
-Separate requested, noticed and approved rates in professional-retention-rates
-and flag non-hourly terms in professional-retention-fee-terms. Report
-cumulative requested and allowed amounts from fees-by-professional separately
-from monthly roster figures. Cite the relevant filing and order pages.
+On Pro, compare named firms by `professional_family`, `retained_by` and case.
+Verify roles in professional-retentions. Separate requested, noticed and
+approved rates in professional-retention-rates and flag non-hourly terms in
+professional-retention-fee-terms. Report cumulative requested and allowed
+amounts from fees-by-professional separately from monthly roster figures. Cite
+the relevant filing and order pages.
 ```
