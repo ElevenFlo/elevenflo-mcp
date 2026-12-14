@@ -6,6 +6,7 @@
 | [Post-confirmation reports](https://github.com/ElevenFlo/elevenflo-mcp/blob/main/docs/workflow-post-confirmation-reports.md) | Reporting-period comparison. Includes a filed report with quarterly and cumulative transfers. |
 | [Daily case brief](https://github.com/ElevenFlo/elevenflo-mcp/blob/main/docs/workflow-daily-case-brief.md) | Material developments for an explicit review window, with citations. |
 | [First-day motions triage](https://github.com/ElevenFlo/elevenflo-mcp/blob/main/docs/workflow-first-day-filings-triage.md) | Document map that separates requested relief from entered orders. |
+| [Professional fee benchmarking](https://github.com/ElevenFlo/elevenflo-mcp/blob/main/docs/workflow-professional-fee-benchmarking.md) | Hours-weighted nominal and effective billing rates, staffing mix and allowed-fee comparison across firms. |
 | [Claim transfers and court dispositions](https://github.com/ElevenFlo/elevenflo-mcp/blob/main/docs/workflow-claim-transfers-objections.md) | Transferred claims matched to pre- and post-transfer claim objections, reductions, disallowances and surviving claims. |
 
 Connect ElevenFlo through [setup](https://elevenflo.com/docs/mcp/setup), then

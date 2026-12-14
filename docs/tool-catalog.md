@@ -419,15 +419,24 @@ Count and summarize records across one dataset.
   `sort`, and a `limit` of up to 1,000 groups. A date field groups by a
   time bucket and a number field by a fixed `width`. A metric's own `where`
   counts only the rows it matches, so two metrics in one call give a rate.
+  `weighted_avg` takes a numeric `weight_field` (for example `hours`), computes
+  numerator and denominator from the exact same rows where both value and
+  positive weight are present, and reports excluded rows and excluded weight.
   Check each field's `metrics` column in `describe_dataset`: point-in-time
   balances, cumulative totals and raw operating-report filing amounts reject
-  `sum`, and other filing-level datasets (such as `fee-applications`) can still
-  hold overlapping filings that should not be summed blindly.
+  `sum`, and other filing-level datasets (such as `fee-applications` or
+  `fee-timekeepers`) can hold overlapping filings (`fee-timekeepers` requires
+  pinning `application_type` or `fee_application_id` for `sum` and
+  `weighted_avg`).
 - Returns: `columns` once, then one array per group: the group fields, each
   metric and, for a field metric, `<metric>_n`, the rows that held a value.
-  `<metric>_is_floor` marks a sum that leaves out amounts the documents do not
-  state, `partial` marks a time bucket that starts before `complete_since`,
-  and `totals` gives each metric over every group.
+  For `weighted_avg`, `<metric>_excluded_rows` and `<metric>_excluded_weight`
+  report rows and positive weight excluded because the paired value or positive
+  weight was missing. `<metric>_is_floor` marks a sum that leaves out amounts
+  the documents do not state, `partial` marks a time bucket that starts before
+  `complete_since`, `overlapping_periods_detected` is `true` when distinct
+  applications for the same firm and case have overlapping billing periods, and
+  `totals` gives each metric over every group.
 
 ### Dataset examples
 
