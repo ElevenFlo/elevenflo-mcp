@@ -89,6 +89,23 @@ Report what the documents state without giving legal advice.
 ## Repeat the brief
 
 Run the prompt manually and check its citations before scheduling it. Supply a
-new review window for each run, or use a verified saved run time. See
-[automation](https://github.com/ElevenFlo/elevenflo-mcp/blob/main/docs/workflow-automation.md) and the
+new review window for each run, or drain `list_case_updates` by following
+`next_cursor` until `has_more` is `false` and store only the final
+`next_cursor` once every page is processed so each morning check reads only
+developments posted since the previous run. Pass up to 25 `case_ids` to
+`list_case_updates` on Free or Pro; creating saved Pro monitors with
+`save_monitor` is a separate step when you want market-wide filters or an
+account-wide watch list.
+
+```text
+Every weekday morning, use ElevenFlo MCP to check developments for [CASE_IDS] since the previous run.
+Call list_case_updates with case_ids (resuming from the saved cursor when available, or checking since the previous weekday), follow next_cursor until has_more is false, and save only the final cursor after processing all pages. Verify new material docket entries with list_docket_entries.
+
+Identify material financing, sale, plan, fee, claims and hearing changes.
+Explain what changed, cite the court citation and PDF page beside each material fact, and flag newly established deadlines or unresolved objections.
+State the review window, any unavailable documents and any gaps in coverage.
+Your client owns scheduling and delivery; report only what the court documents state.
+```
+
+See [automation](https://github.com/ElevenFlo/elevenflo-mcp/blob/main/docs/workflow-automation.md) and the
 [verification checklist](https://elevenflo.com/docs/mcp/workflows/safety-and-verification#acceptance-checklist).
