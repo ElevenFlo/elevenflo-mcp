@@ -2,7 +2,10 @@
 
 A recurring research task needs an explicit review window, a working
 connection and a way to check the result. ElevenFlo MCP supplies research
-tools. Your client controls the schedule, saved files and notifications.
+tools. Your client controls the schedule, saved files and notifications for
+the research task. On Free or Pro, start with named cases and pass their
+`case_ids` to `list_case_updates`. A scheduled brief can run without
+creating a saved monitor.
 
 ## Start with a manual run
 
@@ -91,31 +94,33 @@ ElevenFlo through your customer connection more than an hour after sign-in.
 Check the returned citations, saved checkpoint and next run. A manual call or
 a separate script using the same account does not establish that host's access.
 
-If the scheduled environment cannot use the connection, use ElevenFlo's
-existing email delivery:
+If scheduling fails, keep running the brief manually. On Pro you can
+also choose email alerts for matching developments.
 
-1. Ask your connected client to save a monitor with the case or market filters
-   you want, then list your monitors to verify the saved scope.
+1. Call `list_monitors` to check for a matching monitor. To create a new
+   watch, explicitly ask your client to use `save_monitor`. Review the
+   saved filters and the 28-day preview. The preview accompanies a save.
+   If the connection drops before you see the result, check `list_monitors`
+   again before retrying.
 2. Open [Settings › Notifications](https://elevenflo.com/account-info/notifications),
    find **Tracked case updates**, and choose an available delivery cadence.
-   Delivery requires a verified email address and the account access needed
-   for the monitor. The control shows the available choices.
+   Delivery requires a verified email address and Pro access.
 3. Check the first delivered update and its citations. Monitor email
    covers matching published changes; it does not run the broader research
    prompt or certify that the court docket is complete.
 
-Use this instruction in either host when its unattended connection test fails:
+If you already have the monitor you want, you can use this prompt.
 
 ```text
-Keep the saved ElevenFlo monitor and use ElevenFlo email delivery for alerts.
-Record that this host's unattended ElevenFlo connection is unverified or
-unavailable, with the test time and actual error. Do not describe the schedule
-as working. Give me the monitor's saved scope and the Account email-preference
-link so I can choose delivery. Continue deeper research manually when asked.
+Leave my ElevenFlo monitor and delivery preferences unchanged. Record the
+test time and the error from the unattended run. Show me the saved scope
+and the Account notification link so I can choose delivery. Continue
+deeper research manually when asked.
 ```
 
-Saving a monitor does not turn email delivery on. Choose delivery yourself;
-the MCP tools do not change email preferences or send a test message.
+Check your existing delivery settings before saving a new monitor. A saved
+monitor can affect which updates reach an inbox that already receives
+alerts. Saving a monitor leaves your delivery preference unchanged.
 
 ## Notifications and drafts
 

@@ -341,10 +341,11 @@ Use them when the question is about typed fields, comparable records, or many
 cases at once rather than the text of one document. Responses return only public
 fields and operations, never internal extraction metadata.
 
-Free accounts can list and describe datasets and run aggregates that do not
-name a case. Reading rows with `search_dataset`, and grouping by a field that
-names a case (`case_id`, `id`, `case_name`, `case_number`,
-`lead_case_number`, `case_url`), require ElevenFlo Pro.
+Free accounts can list and describe datasets and run `aggregate_dataset`.
+Group by categories, dates, numeric ranges or case facts such as court or
+industry. For example, compare monthly USD billing rates by title band in
+`fee-timekeepers`. Reading individual rows with `search_dataset` or grouping
+by a name or identifier, such as a firm, person, case or document, requires Pro.
 
 ### `list_datasets`
 
@@ -393,9 +394,10 @@ Call this before you query an unfamiliar dataset.
   fields in `describe_dataset`); other unknown names return closest matches.
   Sale-process dates filter on
   `latest_source_date_filed` and fees-by-professional on `latest_date_filed`.
-  Calendar-date ranges support `eq`, `gt`, `lt`, `gte`, `lte`, and `between`;
-  numeric ranges support `gt`, `lt`, `gte`, `lte`, and `between`. `exists` tests
-  whether a value (or list element) is stated.
+  Use the operators listed for each field. For example, `claim-transfers`
+  accepts `between` on `date_filed` for an inclusive window. For one day, give
+  that date twice. Where supported, `exists` tests whether a value or list
+  element is present.
 
 ### `search_dataset`
 
@@ -423,7 +425,9 @@ Count and summarize records across one dataset.
 
 - Inputs: `dataset` and `metrics`; optional typed `where`, `group_by`,
   `sort`, and a `limit` of up to 1,000 groups. A date field groups by a
-  time bucket and a number field by a fixed `width`. A metric's own `where`
+  time bucket and a number field by a fixed `width`. To sort, name a declared
+  metric or a grouped date field in `sort[].metric`. Omit `sort` for ascending
+  group order. A metric's own `where`
   counts only the rows it matches, so two metrics in one call give a rate.
   `weighted_avg` takes a numeric `weight_field` (for example `hours`), computes
   numerator and denominator from the exact same rows where both value and
@@ -529,7 +533,13 @@ Count and summarize records across one dataset.
   requested and granted payment caps in their stated currency, and the
   rulings the orders state (`granted_statuses`).
 - `bar-dates`
-- `claim-transfers`
+- `claim-transfers` has one row per claim on a transfer notice. Count distinct
+  `document_id` values for notices. Use `is_latest_transfer` for the latest
+  observed transfer of each identified claim. A later transfer or a withdrawal
+  can change that picture. `status` describes the transfer notice. Compare
+  `claim_objection_date_filed` and `claim_court_order_date_filed` separately
+  with `date_filed` to place the underlying claim objection and ruling in
+  time. An unknown match leaves the objection history unresolved.
 - `rule-2019-statements`
 - `rule-2019-memberships`
 - `rule-2019-positions`
@@ -663,7 +673,13 @@ Count and summarize records across one dataset.
   by `fee_application_id`.
 - `fees-by-professional`: cumulative requested and allowed fee economics by applicant, case, and currency; group by `firm_name` for requested fees by resolved applicant entity (affiliated entities stay separate), or by `professional_family` to group a firm's affiliates together. Requested fees are not court-allowed fees, and roles may be unknown. The public `requested_amount_rejected` boolean indicates that requested economics exclude rejected documents; surviving requests in the same rollup still contribute. `allowance_note` states in plain words when allowed totals are blank, when a final basis also counts interim awards, or when combined or undated awards are left out or added unchecked. Monetary sorts require `currency_code` with `eq`; the default sort is latest filing date. `sources` identifies contributors separately for each monetary field, with availability, counts and truncation. Null provenance awaits reprojection. Order-date filters select applicants without rebasing their lifetime totals to the selected month.
 - `fee-timekeepers`: named timekeeper billing rows linked to their application
-  by `fee_application_id`.
+  by `fee_application_id`. To compare work performed in the same month,
+  filter on `period_start_date` and `period_end_date`. A filing may arrive
+  weeks later. For one currency and application type, weight
+  `hourly_rate_amount` by `hours` for printed rates and
+  `effective_hourly_rate` by `hours` for billed fees per matched hour.
+  Check for overlapping periods. See the
+  [Saks and Del Monte calculation](https://github.com/ElevenFlo/elevenflo-mcp/blob/main/docs/workflow-professional-fee-benchmarking.md).
 - `fee-time-entries`: line-level billing entries, with `fee_application_ids`
   listing (and filterable by) every linked application UUID where an entry
   appears in more than one filing.
