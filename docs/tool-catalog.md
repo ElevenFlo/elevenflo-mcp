@@ -5,7 +5,7 @@ reject unknown fields, and that rejection's `recovery` lists the arguments the
 tool takes. Errors return `{code, message, retryable, recovery?, details?}`,
 and public TextContent is the JSON copy of the same `structuredContent` payload.
 Every list-returning tool returns bounded rows; a `limit` or `max_pages`
-above a tool's maximum reads the maximum. ElevenFlo MCP exposes 18 tools: 12 bankruptcy research tools, three that manage the
+above a tool's maximum reads the maximum. ElevenFlo MCP exposes 20 tools: 14 bankruptcy research tools, three that manage the
 connected user's own monitors, one that shows the connected account's
 plan and credits, and two that send ElevenFlo a coverage request or
 problem report when the user asks. This page is the complete list,
@@ -46,6 +46,43 @@ structured dataset.
   asset and liability brackets with the subject debtor, selection basis, reporting scope,
   evidence quality (`evidenced`, `fjc_reported` or `legacy_unverified`) and a source link when available, document
   coverage and case-type tags. Best match first.
+
+### `find_professionals`
+
+Resolve a restructuring professional or advisory firm by name or known alias to
+obtain a canonical `entity_id` for `get_professional_profile` or fee datasets.
+Includes public professionals with court-filed roles and active firms with case
+evidence.
+
+- Inputs: required `query` (1 to 128 characters, at least two letters or
+  digits), optional `kind` (`person` or `firm`), optional `case_id` from
+  `find_cases`, and `limit` (1 to 50; default 20).
+- Returns: `professionals` with `entity_id`, `name`, `kind`, canonical profile
+  `url`, `firm_affiliation`, published `headline`, `title`, and `case_count`,
+  plus `has_more`.
+- Limits: Free and Pro accounts can call `find_professionals` (metered by
+  research credits). Unpublished profile drafts, contact details and internal
+  mention projections are excluded. An empty result does not prove absence from
+  court records.
+
+### `get_professional_profile`
+
+Read one public restructuring professional's profile, firm employment
+affiliations, case engagements and recent cases.
+
+- Inputs: required `person_entity_id` returned by `find_professionals`.
+- Returns: `found`, canonical `person_entity_id`, `professional` (display name,
+  canonical `url`, primary firm, role/title, employment date/source link, case
+  count, published summary and narrative when reviewed, and merge resolution
+  when an older id merged into the survivor), up to 100 `involvements` with
+  cited public filing links (`source_document_id`, `source_document_url`,
+  `source_docket_entry_number`), up to 50 `firm_affiliations` with public
+  sources, and up to 10 `recent_cases`.
+- Limits: Free and Pro accounts can call `get_professional_profile` (metered by
+  research credits). Firm ids, inactive or retired entities, and individuals
+  without a court-filed professional function return `found: false`. Private
+  contact assertions, internal intelligence events and unpublished narratives
+  are never returned. `found: false` does not prove absence from court records.
 
 ### `list_docket_entries`
 

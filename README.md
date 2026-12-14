@@ -66,7 +66,7 @@ it in follow-up MCP calls.
 
 ## What it covers
 
-ElevenFlo MCP has 18 tools: 12 for research, three that manage the
+ElevenFlo MCP has 20 tools: 14 for research, three that manage the
 signed-in user's own monitors, one that shows the account's plan and credits,
 and two that send ElevenFlo a coverage request or a problem report when the
 user asks. The live `tools/list` response and the
@@ -79,6 +79,11 @@ chapter, state, status and asset class) and read what changed for them; on both
 Free and Pro, read updates for named cases from a resumable cursor that also
 delivers corrections and removals. Zero updates does not prove an inactive
 docket.
+
+**Professionals and firms.** Search public restructuring professionals and
+active advisory firms by name or alias (`find_professionals`) and read a
+public professional's published summary, firm affiliations and case engagements
+with cited public filing links (`get_professional_profile`).
 
 **Documents and transcripts.** Search court documents and hearing transcripts
 (court reporters' filed transcripts and machine transcriptions of court audio)
