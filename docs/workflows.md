@@ -6,6 +6,7 @@
 | [Post-confirmation reports](https://github.com/ElevenFlo/elevenflo-mcp/blob/main/docs/workflow-post-confirmation-reports.md) | Reporting-period comparison. Includes a filed report with quarterly and cumulative transfers. |
 | [Daily case brief](https://github.com/ElevenFlo/elevenflo-mcp/blob/main/docs/workflow-daily-case-brief.md) | Material developments for an explicit review window, with citations. |
 | [First-day motions triage](https://github.com/ElevenFlo/elevenflo-mcp/blob/main/docs/workflow-first-day-filings-triage.md) | Document map that separates requested relief from entered orders. |
+| [Claim transfers and court dispositions](https://github.com/ElevenFlo/elevenflo-mcp/blob/main/docs/workflow-claim-transfers-objections.md) | Transferred claims matched to pre- and post-transfer claim objections, reductions, disallowances and surviving claims. |
 
 Connect ElevenFlo through [setup](https://elevenflo.com/docs/mcp/setup), then
 copy a prompt and supply the case or reporting period. Review the cited
