@@ -12,6 +12,20 @@ On Team and Enterprise plans, an owner adds ElevenFlo once under
 If the listing isn't available in your account,
 [add ElevenFlo as a custom connector](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=ElevenFlo&connectorUrl=https%3A%2F%2Felevenflo.com%2Fmcp).
 
+## Read a court filing
+
+Give Claude the case and docket entry number. Ask it to open the filing and
+cite the page that supports its answer. If a file is missing, you can ask
+to review any court fee. Claude may show a link or ask to open ElevenFlo.
+Only the files you explicitly approve on the website can incur a fee.
+Check each selection and leave any uncertain fee unapproved.
+
+If your connection supports waiting, Claude can check delivery in the
+same conversation. Stopping the wait leaves any approved order in place
+and does not issue a refund. You can also ask Claude to check the same
+entry again. A PDF can open before its text is searchable. Ask Claude
+which pages it could read and open the cited page to verify the answer.
+
 ## Enterprise managed auth
 
 An ElevenFlo team owner or admin can enable **Claude-issued** managed
