@@ -21,6 +21,35 @@ Availability depends on the client, account and organization settings. A
 working manual connection does not establish that a scheduled task can use it.
 Check the client's current documentation before configuring a schedule.
 
+## Follow an event
+
+In a client that offers MCP Events, first ask which ElevenFlo events are
+available. For example, after checking the case identity, ask your assistant
+to follow it.
+
+```text
+Subscribe to case.development for this one case. Tell me which case you
+connected and when the subscription ends. When a development changes,
+check its cited pages and update the existing brief. Flag corrections and
+withdrawals. Leave my saved monitors and email preferences unchanged.
+```
+
+Free follows one case across your connections. Stop the old subscription
+before switching, or explicitly ask to switch. A polling client can take
+15 minutes to release its case after it stops. Pro also supports several
+cases, topic filters and updates from an existing saved monitor through
+`monitor.update`. Monitor matches can include market news without a case.
+
+Event delivery uses no research credits. Follow-up research uses the normal
+allowance. Developments cover selected changes. Keep checking the docket
+for other entries and review any missed interval after a connection gap.
+Check that your client confirms the subscription before relying on it.
+
+[Claude Code's local beta](https://code.claude.com/docs/en/mcp#mcp-events)
+requires an eligible interactive session with a locally added server.
+A hosted Claude connector alone cannot enable it. Where events are
+unavailable, continue with the manual or scheduled brief.
+
 ## Use a ChatGPT Dot
 
 A [ChatGPT Dot](https://learn.chatgpt.com/docs/dots) can own a recurring case
