@@ -780,10 +780,11 @@ Free includes 200 MCP credits per calendar month, with no daily limit.
 Pro includes 10,000 per calendar month and 2,000 per rolling 24 hours. Agents
 without an account buy prepaid tabs of 100 credits for USD 5.00; see
 [Pay as an agent](https://elevenflo.com/docs/mcp/agent-purchases). All clients
-share the account balance and its per-minute rate limit (120 requests per
-minute on Free, 300 on Pro); temporary bursts
-return a `rate_limit_exceeded` error with `retry_after_seconds` and are separate
-from monthly or rolling 24-hour credit limits. Monthly balances
+share the account balance and request capacity. Free allows 120 requests in
+a rolling minute. Pro supports bursts of up to 300 requests and replenishes
+capacity at five requests per second. If you receive `rate_limited`, wait
+`retry_after_seconds` before retrying. Request limits are separate from
+monthly and rolling 24-hour credit limits. Monthly balances
 reset at 00:00 UTC on the first of the month; Pro's rolling capacity recovers as
 usage ages past 24 hours. A result that exceeds remaining capacity, or the caller's
 `elevenflo/max_credits` request budget, is withheld and not charged. Every
