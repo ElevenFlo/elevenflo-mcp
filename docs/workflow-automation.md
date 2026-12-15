@@ -34,6 +34,14 @@ check its cited pages and update the existing brief. Flag corrections and
 withdrawals. Leave my saved monitors and email preferences unchanged.
 ```
 
+For docket entries beyond the developments feed, request `case.filing`.
+For PDF and text updates, request `document.available`. Both accept a
+case ID and an optional docket number. A late arrival can have an earlier
+filing date. A listing, an openable PDF, a first searchable passage and
+complete passage coverage are different stages. A file can be replaced
+or become unavailable. Read the relevant pages before citing a filing.
+Coverage can lag the court and some pages may have no searchable text.
+
 Free follows one case across your connections. Stop the old subscription
 before switching, or explicitly ask to switch. A polling client can take
 15 minutes to release its case after it stops. Pro also supports several
