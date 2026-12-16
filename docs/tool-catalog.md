@@ -700,6 +700,15 @@ date and docket number, and the filing's role, such as notice, adjournment
 or agenda. Pass its `document_id` to `read_document_pages` to check what the
 filing says about the setting.
 
+Select `calendar_listings` to see additional subjects the court lists at
+the same sitting. For example, one session titled “Cash collateral” may
+also list a hearing on the scope of an examination. The field gives distinct
+titles up to 140 characters for open matters matched to the court calendar
+at the same date, local time and proceeding. It excludes withdrawn listings
+and lines with a status note. An empty list means no matching titles are available.
+Use `matter_count` for the number of recorded matters and `matter_sources`
+to verify outcomes.
+
 `ballot-class-results` returns one row per class and reported scope on each
 current ballot tabulation declaration. The operative flag selects a declaration
 for each version of the case's plan. A supplemental declaration that omits a class an
