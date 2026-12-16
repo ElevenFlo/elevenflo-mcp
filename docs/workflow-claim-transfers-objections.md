@@ -49,8 +49,9 @@ transfers by the timing of the latest matched claim objection.
 }
 ```
 
-On December 14, 2026, this query returned two transfers. One had an
-objection filed before the transfer. The other had unknown timing.
+The filings establish the chronology above. Where seller identities are
+withheld or a match is unavailable, timing can be unknown even for a
+claim with a court order.
 
 On Pro, read the same population once with `search_dataset`. An objection
 filed after transfer can also have a court order. Adding separate searches
@@ -69,7 +70,7 @@ for those two conditions would count that transfer twice.
     "id", "case_id", "claim_number", "buyer_family", "date_filed",
     "document_id", "docket_entry_number", "status", "transfer_scope",
     "claim_amount_usd", "amount_scope", "amount_valuation",
-    "claim_match_basis", "register_line_count", "register_refreshed_at",
+    "claim_match_basis", "matching_claim_record_count", "claim_id",
     "claim_objection_timing", "claim_objection_date_filed",
     "claim_objection_docket_entry_number", "claim_objection_document_url",
     "claim_court_order_date_filed", "claim_court_order_docket_entry_number",
@@ -88,11 +89,12 @@ unknown buyers separate. To narrow the example to Bradford Capital, add
 `{"field":"buyer_family","op":"contains","value":"Bradford Capital"}`
 to both `where` lists.
 
-The second result was [Claim 250, Dkt. 2101, p. 1](https://elevenflo.com/api/search/open/32880a4c-b594-4853-9a0d-02c8fafd5d14/?page=1).
-The notice identifies a claim number, but the register lookup returned
-two lines. The transfer has `claim_match_basis` set to
-`claim_number` and `register_line_count` set to 2. The screen leaves the
-objection timing unknown because it cannot identify a single register row.
+For a single match, use the returned `claim_id` as the `id` filter in
+`claims` with the same `case_id`. Check the debtor and `claim_scope`.
+A split can refer to several records. A parent match identifies the
+entire parent claim even if the notice transfers only a portion.
+Leave an absent link unresolved. The same claim number can recur across
+debtors, and a scheduled amount can also appear on a filed proof.
 
 ## Check the evidence
 
@@ -106,7 +108,7 @@ objection timing unknown because it cannot identify a single register row.
 - `claim_objection_timing` can be `before_transfer`, `after_transfer`,
   `same_day` or `unknown`. The latest match can omit earlier objections.
   Compare the order date separately. Keep an unknown match or missing
-  ruling unresolved. Check the register match, line count and refresh time.
+  ruling unresolved. Check the match basis and matching record count.
   Where an objection is matched, the order refers to that same matter.
   Check the full docket for earlier objections and their outcomes.
 - Read `claim_court_disposition` before interpreting the modified amount.
@@ -136,5 +138,5 @@ On Pro, group the same claims by buyer. Keep objections to transfer notices
 separate from objections to claims. Show transfer, objection and order
 dates. Flag later objections, later rulings on earlier objections, derived
 outcomes and surviving claims. Cite each order and schedule page and
-report gaps in register coverage or freshness.
+report coverage gaps and unavailable matches.
 ```
