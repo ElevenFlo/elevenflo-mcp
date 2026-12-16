@@ -151,8 +151,8 @@ later record has been reviewed; do not replace it with the stated commitment.
 
 ## Price and access
 
-Free accounts include 200 MCP credits a month. Pro is $99 per seat per month
-and includes 10,000 credits. See [pricing](https://elevenflo.com/pricing).
+Free accounts include 50 MCP credits a week. Pro is $99 per seat per month
+and includes 3,500 credits a week. See [pricing](https://elevenflo.com/pricing).
 
 ## Connect your client
 

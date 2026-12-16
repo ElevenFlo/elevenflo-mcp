@@ -1,7 +1,7 @@
 # Before you connect
 
-Any ElevenFlo account with a verified email can connect. Free includes 200 MCP
-credits a month and Pro 10,000. Reading dataset rows, or aggregates grouped by
+Any ElevenFlo account with a verified email can connect. Free includes 50 MCP
+credits a week and Pro 3,500. Reading dataset rows, or aggregates grouped by
 case, firm or party name, requires Pro.
 
 Add this server URL in your client, then sign in through the browser:

@@ -41,17 +41,17 @@ Wait for the `retry_after_seconds` interval stated in the error before your
 client calls the tool again. Reduce parallel calls and stop repeated retries
 while the limit is active. Reconnecting does not reset the rate limit.
 
-## Monthly credits exhausted
+## Weekly credits exhausted
 
-Billable calls draw on one monthly balance shared across your clients, separate
+Billable calls draw on one weekly balance shared across your clients, separate
 from the rate limit. A call fails when its cost exceeds the remaining balance.
-Free includes 200 credits a month, reset on the first of the month;
-[Pro](https://elevenflo.com/pricing) includes 10,000, with a rolling 24-hour
-limit of 2,000. **Settings → Usage** shows the remaining balance.
+Free includes 50 credits a week and [Pro](https://elevenflo.com/pricing)
+includes 3,500, with no rolling 24-hour credit cap. Weekly balances reset every
+Monday at 00:00 UTC. **Settings → Usage** shows the current balance.
 
 When a limit is reached, the error states when more credits become available,
-for example "More become available at 2:38 PM ET on Oct 15 (18:38 UTC)," and
-includes direct links to
+for example "More become available at 7:00 PM ET on Dec 20 (00:00 UTC on Dec
+21)," and includes direct links to
 [Settings → Usage](https://elevenflo.com/account-info/usage) and
 [Pricing](https://elevenflo.com/pricing). Clients that expose
 `show_plan_and_credits` can also read the current plan and balance without

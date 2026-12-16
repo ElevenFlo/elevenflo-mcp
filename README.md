@@ -119,8 +119,7 @@ automatically; there is no separate access request. You need an ElevenFlo
 account with a verified email address and an MCP-compatible client.
 
 Metered calls use MCP credits based on returned records and content bytes.
-Checking the plan and credit balance, requesting coverage and sending feedback are unmetered. Free includes 200 per calendar month with no daily limit;
-Pro includes 10,000 per month and 2,000 per rolling day. Clients share the account's
+Checking the plan and credit balance, requesting coverage and sending feedback are unmetered. Free includes 50 per calendar week and Pro includes 3,500 per calendar week, with no rolling 24-hour credit cap; weekly balances reset every Monday at 00:00 UTC. Clients share the account's
 request capacity. Free allows 120 requests in a rolling minute. Pro supports bursts
 of up to 300 requests and refills at five requests per second. See the [credit formula](https://elevenflo.com/docs/mcp/tool-catalog#credits)
 and current account balances. Failed calls are not charged.

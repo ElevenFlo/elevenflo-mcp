@@ -102,9 +102,9 @@ Review flat fees, transaction fees and caps separately.
 
 ## Price and access
 
-Free accounts include 200 MCP credits a month and can run grouped
+Free accounts include 50 MCP credits a week and can run grouped
 benchmarks by title band, court or liabilities range. Pro includes
-10,000 credits for $99 per seat per month and adds named firm and case
+3,500 credits a week for $99 per seat per month and adds named firm and case
 grouping and individual rows. See [pricing](https://elevenflo.com/pricing).
 
 ## Connect your client

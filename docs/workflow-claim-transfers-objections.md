@@ -121,8 +121,8 @@ debtors, and a scheduled amount can also appear on a filed proof.
 
 ## Price and access
 
-Free accounts include 200 MCP credits a month and can group transfers by
-objection timing, court disposition and date. Pro includes 10,000 credits
+Free accounts include 50 MCP credits a week and can group transfers by
+objection timing, court disposition and date. Pro includes 3,500 credits a week
 for $99 per seat per month and adds buyer-family grouping and individual
 rows. See [pricing](https://elevenflo.com/pricing).
 

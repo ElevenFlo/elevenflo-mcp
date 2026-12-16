@@ -776,17 +776,16 @@ A 100-row response of 20 KB costs 10 credits; a 45 KB text response costs 5.
 Failed calls are not charged. Successful empty responses cost 1 credit.
 `show_plan_and_credits`, `request_coverage` and `submit_feedback` cost none.
 
-Free includes 200 MCP credits per calendar month, with no daily limit.
-Pro includes 10,000 per calendar month and 2,000 per rolling 24 hours. Agents
+Free includes 50 MCP credits per calendar week, and Pro includes 3,500 per
+calendar week, with no rolling 24-hour credit cap. Agents
 without an account buy prepaid tabs of 100 credits for USD 5.00; see
 [Pay as an agent](https://elevenflo.com/docs/mcp/agent-purchases). All clients
 share the account balance and request capacity. Free allows 120 requests in
 a rolling minute. Pro supports bursts of up to 300 requests and replenishes
 capacity at five requests per second. If you receive `rate_limited`, wait
 `retry_after_seconds` before retrying. Request limits are separate from
-monthly and rolling 24-hour credit limits. Monthly balances
-reset at 00:00 UTC on the first of the month; Pro's rolling capacity recovers as
-usage ages past 24 hours. A result that exceeds remaining capacity, or the caller's
+weekly credit limits. Weekly balances reset every Monday at 00:00 UTC with no
+rollover. A result that exceeds remaining capacity, or the caller's
 `elevenflo/max_credits` request budget, is withheld and not charged. Every
 successful result reports its cost and the remaining balance in `_meta`. See
 current balances with `show_plan_and_credits` or on your account page.
@@ -796,11 +795,10 @@ current balances with `show_plan_and_credits` or on your account page.
 Show the connected account's plan and MCP credits.
 
 - Inputs: none.
-- Returns: `plan` (`Free` or `Pro`) and `monthly_credits`: the credits
-  included, used and remaining this month and when they reset. Pro adds
-  `daily_credits` for the rolling 24 hours. A Free account also receives
-  `upgrade`: what ElevenFlo Pro includes, its price, and a link that opens the
-  upgrade on elevenflo.com, where payment happens.
+- Returns: `plan` (`Free` or `Pro`) and `weekly_credits`: the credits
+  included, used and remaining this week and when they reset. A Free account
+  also receives `upgrade`: what ElevenFlo Pro includes, its price, and a link
+  that opens the upgrade on elevenflo.com, where payment happens.
 - Costs no credits and works after a credit limit is reached. A client that
   supports MCP Apps shows the result as a panel in the conversation; any other
   client receives the same fields as text.
