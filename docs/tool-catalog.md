@@ -794,11 +794,11 @@ current balances with `show_plan_and_credits` or on your account page.
 
 Show the connected account's plan and MCP credits.
 
-- Inputs: none.
-- Returns: `plan` (`Free` or `Pro`) and `weekly_credits`: the credits
-  included, used and remaining this week and when they reset. A Free account
-  also receives `upgrade`: what ElevenFlo Pro includes, its price, and a link
-  that opens the upgrade on elevenflo.com, where payment happens.
+- The optional `trigger` identifies why you checked your balance.
+- The result shows your current plan and the credits included, used and
+  remaining this week, along with the reset time. ChatGPT links to plan
+  details on elevenflo.com. On clients that support purchases, Free
+  accounts also see Pro pricing and a link to upgrade on elevenflo.com.
 - Costs no credits and works after a credit limit is reached. A client that
   supports MCP Apps shows the result as a panel in the conversation; any other
   client receives the same fields as text.

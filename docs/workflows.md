@@ -23,6 +23,44 @@ The [tool catalog](https://elevenflo.com/docs/mcp/tool-catalog#structured-data)
 describes the available datasets. Empty results do not prove that an event
 did not occur.
 
+## Four research prompts for the week
+
+MCP credits reset Monday at 00:00 UTC. Replace the bracketed text with
+your scope. For each prompt, ask for docket entry numbers and exact PDF
+pages for every material claim. Separate requests from entered orders.
+Flag missing documents, restricted records and searches with no matches.
+
+### Restructuring attorney
+
+> For [cases], compare the docket with [last check]. Which orders changed
+> what we must do in the next seven days? Return one row per matter with
+> the deadline, time zone, responsible party and source. List pending
+> motions separately and flag unconfirmed dates.
+
+### Distressed credit analyst
+
+> For [industry] Chapter 11 filings since [Monday], count new cases and
+> identify changes in proposed and approved DIP financing and plan recovery.
+> Show each change as prior term, current term, affected creditor class and
+> source. Leave a rate or recovery blank where the record is silent.
+
+### Financial advisor
+
+> Compare [role] fee applications in [peer group] over [period] with the
+> prior quarter. Return the number of contributing cases, hours by staff
+> level and rates where available. Distinguish requested from awarded fees
+> and state the basis for each rate. Cite the application and order.
+
+### Claims investor
+
+> Check [cases] for new transfer notices, objections and dispositions since
+> [last check]. Return entry date, claim number, buyer, face amount, status
+> and source. Keep purchase price separate and mark it undisclosed unless
+> the filing states it. Flag transfers that may duplicate a prior notice.
+
+If only cohort results are available, report the permitted counts or
+statistics and identify which details remain unavailable.
+
 ## Recurring work
 
 Your client owns scheduling, notifications and saved files. Confirm a manual
