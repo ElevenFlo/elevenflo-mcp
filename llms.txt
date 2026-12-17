@@ -46,4 +46,4 @@ Use `find_cases` to identify a case and `list_docket_entries` to read its docket
 
 For comparisons across cases, use `list_datasets` and `describe_dataset` to check the available fields and coverage. Free accounts can run aggregates without grouping by case, firm or party name. Reading individual dataset rows requires Pro.
 
-Pro users can manage saved monitors and follow monitor updates; both Free and Pro accounts can check recent updates for named cases. At the user’s request, `request_coverage` sends ElevenFlo staff a request for a missing case or filing, and `submit_feedback` sends a problem report. Court filings and dockets remain read-only.
+Free accounts can track one case across elevenflo.com and MCP, read updates for that case, and check recent updates for named cases; Pro adds unlimited tracked cases, topic filters, market monitors and automated alerts. At the user’s request, `request_coverage` sends ElevenFlo staff a request for a missing case or filing, and `submit_feedback` sends a problem report. Court filings and dockets remain read-only.
