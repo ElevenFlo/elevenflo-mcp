@@ -162,8 +162,9 @@ notifications.
 
 - Inputs: optional `monitor_ids` (from `list_monitors`) or one to 25 `case_ids`,
   never both; with neither it reads every saved monitor. Passing `case_ids`
-  works on Free and Pro; reading saved monitors (`monitor_ids` or omitting both
-  ID lists) requires Pro. Resolve a named case
+  works on Free and Pro; Free also supports reading one basic case watch with
+  default topics (shared across web and MCP), while multiple case watches,
+  topic filters and market monitors require Pro. Resolve a named case
   with `find_cases` first. Optional `since` is an ISO-8601 timestamp within the
   last 90 days for the first call; it defaults to seven days ago. `limit` is 1
   to 50. Optional `cursor` continues or resumes; omit `since` with it.
@@ -180,7 +181,9 @@ notifications.
   without `cursor` for a fresh snapshot. `watched` and `triggers` were removed:
   omit `watched` to read all your monitors, and set `topics` on a monitor with
   `save_monitor` instead of `triggers`. Saved monitor scopes require a
-  signed-in Pro user; passing `case_ids` works on Free and Pro.
+  signed-in user (Free supports one basic case watch with default topics;
+  multiple, topic-filtered or market monitors require Pro); passing `case_ids`
+  works on Free and Pro.
 
 ### `save_monitor`
 
@@ -193,10 +196,11 @@ Save a monitor for the connected user, or edit one by `monitor_id`.
   `name`, and `topics` to narrow publication topics such as `sale`.
 - Returns: the monitor and a 28-day dry run: publications it matches and those
   left out because a fact a filter needs is unknown.
-- Limits: Creating or editing saved monitors through MCP requires Pro (up to 20
-  market monitors). Free accounts can track one case on elevenflo.com and read
-  named cases through `list_case_updates` with `case_ids`. An edit keeps the id
-  and makes earlier cursors return `monitor_changed`.
+- Limits: Free accounts include one basic case watch with default topics shared
+  across elevenflo.com and MCP (and can read named cases through
+  `list_case_updates` with `case_ids`). Multiple case watches, topic filters,
+  market monitors (up to 20), and automated watch emails require Pro. An edit
+  keeps the id and makes earlier cursors return `monitor_changed`.
 
 ### `list_monitors`
 
