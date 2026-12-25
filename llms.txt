@@ -31,7 +31,8 @@ ElevenFlo MCP is a hosted remote MCP server over Streamable HTTP.
 Public chapter 11 case profiles, advisor records, structured datasets, and court-grounded updates:
 
 - Chapter 11 cases directory: https://elevenflo.com/cases
-- Bankruptcy developments and weekly cash budget reports: https://elevenflo.com/feed
+- Bankruptcy developments: https://elevenflo.com/feed
+- Cash forecasts from filed DIP and cash collateral budgets: https://elevenflo.com/feed/research
 - Restructuring advisors and law firms directory: https://elevenflo.com/professionals
 - Chapter 11 structured datasets catalog: https://elevenflo.com/datasets
 - Product releases and updates: https://elevenflo.com/whats-new
