@@ -192,7 +192,9 @@ notifications.
 Save a monitor for the connected user, or edit one by `monitor_id`.
 
 - Inputs: `filters`: either `case_id` alone (a case watch) or market filters
-  combined with AND: `chapters`, `subchapter_v`, `court_states`, `statuses`,
+  combined with AND: `chapters`, `subchapter_v`, `court_states`,
+  `industry_tags` (match any listed industry), `judge`
+  (match all name words in any order), `statuses`,
   `event_kinds`, `asset_classes` (a class includes its subclasses), `min_units`
   (requires `asset_classes`) and `keyword` (every word must appear). Optional
   `name`, and `topics` to narrow publication topics such as `sale`.
@@ -203,6 +205,35 @@ Save a monitor for the connected user, or edit one by `monitor_id`.
   `list_case_updates` with `case_ids`). Multiple case watches, topic filters,
   market monitors (up to 20), and automated watch emails require Pro. An edit
   keeps the id and makes earlier cursors return `monitor_changed`.
+
+**Example of a Pro market monitor**
+
+On December 25, 2026, the `cases` dataset listed Saks Global (case 110)
+and Party City (case 133) under Chapter 11, `Retail` and Judge Alfredo R.
+Perez. To follow just those two cases on either plan, use
+`list_case_updates` with `case_ids: [110, 133]`.
+
+To follow sales and plans across **all** cases meeting those criteria,
+check `list_monitors` first. The following `save_monitor` call creates a
+watch and can add matches to existing email alerts. Run it only if you
+want that watch.
+
+```json
+{
+  "name": "Retail sales and plans before Judge Perez",
+  "filters": {
+    "chapters": ["11"],
+    "industry_tags": ["Retail"],
+    "judge": "Alfredo Perez"
+  },
+  "topics": ["sale", "plan"]
+}
+```
+
+Review `dry_run.matched` and `dry_run.unknown_by_fact`. The preview counts
+published developments over 28 days. A publication with no known judge or
+industry can be left out even when the case has a label today. For updates,
+pass the saved `monitor.monitor_id` in `list_case_updates.monitor_ids`.
 
 ### `list_monitors`
 
