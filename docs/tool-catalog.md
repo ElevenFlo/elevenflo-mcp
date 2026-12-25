@@ -1,17 +1,19 @@
 # Tool catalog
 
+ElevenFlo MCP exposes 20 tools: 14 bankruptcy research tools, three that manage
+the connected user's own monitors, one that shows the connected account's plan
+and credits, and two that send ElevenFlo a coverage request or problem report
+when the user asks. This page is the complete list, and a tool absent here is
+not available. See
+[Permissions and data access](https://elevenflo.com/docs/mcp/permissions-and-data-access)
+for what ElevenFlo MCP cannot do.
+
 The live `tools/list` response is the exact input and output contract. Inputs
 reject unknown fields, and that rejection's `recovery` lists the arguments the
 tool takes. Errors return `{code, message, retryable, recovery?, details?}`,
 and public TextContent is the JSON copy of the same `structuredContent` payload.
 Every list-returning tool returns bounded rows; a `limit` or `max_pages`
-above a tool's maximum reads the maximum. ElevenFlo MCP exposes 20 tools: 14 bankruptcy research tools, three that manage the
-connected user's own monitors, one that shows the connected account's
-plan and credits, and two that send ElevenFlo a coverage request or
-problem report when the user asks. This page is the complete list,
-and a tool absent here is not available. See
-[Permissions and data access](https://elevenflo.com/docs/mcp/permissions-and-data-access)
-for what ElevenFlo MCP cannot do.
+above a tool's maximum reads the maximum.
 
 Cases are addressed by `case_id`, documents by UUID `document_id`. Use
 identifiers exactly as returned. ElevenFlo MCP accepts no aliases. When a
