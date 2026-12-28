@@ -262,7 +262,8 @@ example `"cash collateral" AND (objection OR NOT interim)`. A malformed query
 returns `invalid_query` naming the position to fix.
 
 - Inputs: `query`; optional `content_type` (`filing`, the default, or
-  `transcript`), `case_id`, filing-only `court`, `document_type_tags` and
+  `transcript`), `case_id`, filing-only `court`, `document_type_tags`,
+  `one_per_case` and
   `sort_by` (`newest`, the default, `relevance`, or `court_orders_first`),
   inclusive `date_filed_from`/`date_filed_to` dates, and `limit` from 1 to 25.
 - Returns: document rows with `document_id`, `document_url`, case,
@@ -290,6 +291,16 @@ returns `invalid_query` naming the position to fix.
   skip filings that share the oldest returned date.
   Transcripts come in relevance order and add `transcript_source_kind`. An
   unknown `document_type_tags` value returns the allowed values.
+- To see how common a clause is, set `one_per_case` and name the filing types,
+  for example `"no-shop"` in `bidding_and_sale` filings since 2022. The result
+  has one filing per case, quoting the passage that contains every term.
+  `cases_matched` counts the cases with such a passage. `cases_searched` counts
+  the cases with a readable filing of those types in the same court and dates.
+  A match shows the words, not that the clause applies: read the quote, which
+  can negate the clause or be a table of contents line. Other cases can word it
+  differently, so join the usual wordings with `OR`. With
+  `sort_by="court_orders_first"`, every order-tagged filing comes ahead of the
+  rest. This option does not combine with `case_id` or transcripts.
 - The filing type `venue_or_dismissal_motion` covers motions to transfer venue,
   motions to dismiss a bankruptcy case and motions to dismiss an adversary
   complaint. Narrow by the relief sought, for example `"motion to dismiss" AND
