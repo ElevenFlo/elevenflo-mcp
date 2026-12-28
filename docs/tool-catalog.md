@@ -713,7 +713,9 @@ Count and summarize records across one dataset.
   `source_pages` for the filed page of a tier.
 - `professional-retention-fee-terms`: one row per monthly, fixed, transaction
   or contingent compensation term stated in a retention filing, linked to
-  `professional-retentions` by `retention_engagement_id`.
+  `professional-retentions` by `retention_engagement_id`. Compare sale and
+  financing fee rates, crediting shares and discounts across firms with
+  `lower_percent` and `upper_percent`.
 - `fee-applications`: filed fee applications and monthly fee statements, with
   `retention_engagement_id` and `retention_engagement_ids` linking to
   `professional-retentions`.
