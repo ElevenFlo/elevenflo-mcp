@@ -421,7 +421,7 @@ Call this before you query an unfamiliar dataset.
   `cases_covered`, `edition` (for national filing editions), `market_screen`
   (accepted case or cross-case filter combinations), caveats, one `fields`
   table and example calls. Each field row gives its name, type, unit, `fill`
-  (the share of rows that hold a value), allowed values, the filter operators
+  (the share of rows that hold a value; for `cases`, of covered cases), allowed values, the filter operators
   it accepts, its meaning and `metrics` (the aggregate functions it supports).
   Overview `extra_filters` groups filter-only names that share a definition.
   Pass a filter name as `fields` for its individual definition. `sort` and
@@ -431,8 +431,8 @@ Call this before you query an unfamiliar dataset.
   names as `fields` to get their rows; that response holds the dataset, its
   title, what one row is and the rows asked for, in the order asked.
 - `case_fields` lists the case facts shared by the bankruptcy datasets other than `cases`
-  (chapter, court, judge, petition date, industry and case-type tags, size ranges
-  and the like) with each one's type and its allowed values when the list is
+  (chapter, court, judge, petition date, industry and case-type tags, size ranges,
+  funded debt and the like) with each one's type and its allowed values when the list is
   short. They filter, select and group like the dataset's own fields (`judge`
   supports `contains` as well as exact matches, and list fields support
   `exists`); pass one as `fields` for its full row.
