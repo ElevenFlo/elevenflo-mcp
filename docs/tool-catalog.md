@@ -757,9 +757,13 @@ tracking URLs; `scope_sources` contains immutable public-document/hash reference
 for qualified joint conferences. Unresolved scope does not assert case ownership.
 Select `matter_sources` for docket documents linked to the session's current
 matters. Each link gives the matter's title and current status, the filing
-date and docket number, and the filing's role, such as notice, adjournment
-or agenda. Pass its `document_id` to `read_document_pages` to check what the
-filing says about the setting.
+date and docket number, and the filing's role, such as notice, adjournment,
+agenda or order. Pass its `document_id` to `read_document_pages` to check what the
+filing says about the setting. An `order` gives the ruling: the docket ties
+it to the matter's motion, and this was the last sitting on that motion before the
+court entered it. It does not show that the hearing was held, so the matter can
+still read `past_unresolved`. An order or minutes that belong to another sitting
+have the role `related`.
 
 Select `calendar_listings` to see additional subjects the court lists at
 the same sitting. For example, one session titled “Cash collateral” may
