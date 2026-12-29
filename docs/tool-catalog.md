@@ -113,7 +113,9 @@ relevant terminal notice rather than relying on a projected date.
   A cursor is valid only with the same filters. Dates describe filing dates,
   not independently verified entry or signature dates.
 - Text search: `query` matches an entry when every whitespace-separated term
-  appears, in any order and ignoring case. When a date or docket entry number is
+  appears, in any order and ignoring case. When no entry has them all,
+  `partial_match_note` says so and `entries` holds the closest partial matches,
+  each with the `matched_terms` it contains. There is no next page. When a date or docket entry number is
   known, start with those filters and omit `query` and type filters.
 - Filters: `document_type_tags` accepts only category keys and canonical
   tags; an unknown value returns a typed error listing the allowed values. A sale or schedule filing can match its court caption before a
@@ -128,7 +130,8 @@ relevant terminal notice rather than relying on a projected date.
   `docket_entry_number` or `court_locator` only where its own value differs
   from the entry's; a field it omits is the entry's. An empty first
   page carries `coverage_note`, which says whether the filters excluded recorded
-  entries or none are recorded in that window. It also says
+  entries or none are recorded in that window. When a requested number is above
+  the highest entry number held, it gives that number. It also says
   whether the docket is known to be incomplete or its completeness is unknown.
 - Court locator: each entry and document can carry `court_locator`: the court
   `citation` (`Bankr. D. Del., No. 22-11068, ECF No. 512`; adversary and
@@ -249,8 +252,9 @@ updates stop. This cannot be undone.
 
 ## Cross-document search
 
-These tools require every substantive query term to appear in the matching
-evidence. One common word cannot pull in unrelated results.
+These tools look for evidence containing every query term. When nothing has
+them all, the closest results come back marked as partial matches with their
+`matched_terms`. One common word cannot pull in unrelated results.
 
 ### `search_documents`
 
@@ -291,6 +295,13 @@ returns `invalid_query` naming the position to fix.
   skip filings that share the oldest returned date.
   Transcripts come in relevance order and add `transcript_source_kind`. An
   unknown `document_type_tags` value returns the allowed values.
+- When no filing matches the whole query, `partial_match_note` says so and
+  `documents` holds the closest filings, each with the `matched_terms` its text
+  contains. Read the filing before relying on a term it does not list. Quoted
+  phrases, `NOT`, `OR`, parentheses and every filter still apply. If nothing is
+  close enough, `coverage_note` gives the reason: no docket entries or no readable
+  text held for the case, filters that excluded matching filings, or no matching
+  filing. `one_per_case` counts never include partial matches.
 - To see how common a clause is, set `one_per_case` and name the filing types,
   for example `"no-shop"` in `bidding_and_sale` filings since 2022. The result
   has one filing per case, quoting the passage that contains every term.
