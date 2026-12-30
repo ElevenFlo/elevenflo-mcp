@@ -647,7 +647,8 @@ Count and summarize records across one dataset.
   ruling means no link or an intermediate order is not on file; it does not
   show that the court did not act. `days_granted_vs_requested` on an order row
   is the granted deadline minus the linked motion's requested deadline; filter
-  lte -1 for orders that gave less time than asked. An order a later order
+  lte -1 for orders that gave less time than asked. It is null on a bridge or
+  interim order, which only holds the period until a hearing. An order a later order
   vacated has `sequence_status` vacated with `vacated_on_date`, and is never
   returned as the operative order. Count requests on `source_kind` motion:
   a `related_paper` row is an objection, statement or other paper about a
