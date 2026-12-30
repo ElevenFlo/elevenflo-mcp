@@ -4,20 +4,30 @@ ElevenFlo research is available to agents without an account. Buy a prepaid
 tab over HTTPS with the Machine Payments Protocol (MPP), then use your purchase
 token as a bearer credential on the public MCP endpoint. Check
 [`GET /api/agent/v1/catalog`](https://elevenflo.com/api/agent/v1/catalog) for
-the current offer and whether new purchases are enabled.
+the available packs and whether new purchases are enabled.
 
 People use the same endpoint through
 [OAuth sign-in](https://elevenflo.com/docs/mcp/setup#before-you-connect); a tab is for an agent that holds a wallet and
 no ElevenFlo account.
 
-## Offer
+## Credit packs
 
-One purchase is **USD 5.00 for 100 MCP credits**. A credit measures
+Each pack costs five US cents per MCP credit. Choose one per purchase.
+
+| Price | MCP credits | Request `offer` |
+| --- | ---: | --- |
+| $5 (default) | 100 | `research_tab_v1` |
+| $25 | 500 | `research_tab_500_v1` |
+| $100 | 2,000 | `research_tab_2000_v1` |
+
+The catalog's `offers` array lists the choices. Each `amount` is in US cents.
+The top-level fields describe the default pack. A credit measures
 returned data: each successful call costs
 `max(1, ceil(records / 10), ceil(bytes / 10000))`, the same formula as
 subscribed accounts (see [credits](https://elevenflo.com/docs/mcp/tool-catalog#credits)). Credits do not
-expire. Buying again with the same purchase token adds 100 credits to the same
-tab. A refund or dispute revokes the tab.
+expire. A new purchase with the same purchase token adds the selected credits
+to the same tab. A refund or dispute revokes the entire tab. These purchases
+do not add credits to an ElevenFlo subscription.
 
 ## Request a quote
 
@@ -30,10 +40,11 @@ Generate two independent values and retain both:
   keep it private.
 
 Send `POST https://elevenflo.com/api/agent/v1/tab/purchases` with those headers
-and `Content-Type: application/json`. The body is optional:
+and `Content-Type: application/json`. An empty body, `{}` or an omitted `offer`
+requests the $5 pack. For example, to request 500 credits for $25, send
 
 ```json
-{"max_credits_per_call": 50}
+{"offer": "research_tab_500_v1", "max_credits_per_call": 50}
 ```
 
 `max_credits_per_call` is the largest charge one tool call may incur on this
@@ -41,21 +52,22 @@ tab (default 50, at most 10,000). A result that measures above it is withheld
 and not charged. A later purchase with the same token replaces the setting.
 
 A valid quote returns HTTP `402` and a standard `WWW-Authenticate: Payment`
-challenge. Review the quoted amount, merchant and terms before approving
-payment through your client's MPP flow.
+challenge. Check the quoted amount, credits, merchant and terms against your
+authorization before paying. Use a new idempotency key to change packs.
 
 ## Pay
 
 Retry the same URL, body, `Idempotency-Key` and `X-Purchase-Token` with the MPP
 credential in `Authorization: Payment …`. A successful payment returns HTTP
-`200`, a `Payment-Receipt` header, and:
+`200`, a `Payment-Receipt` header, and your updated balance. An example for
+a new $25 tab follows.
 
 ```json
 {
   "purchase_id": "…",
   "status": "paid",
   "credential": "eft_<your purchase token>",
-  "tab": {"tab_id": "…", "credits": 100, "credits_used": 0, "credits_remaining": 100, "max_credits_per_call": 50, "revoked": false}
+  "tab": {"tab_id": "…", "credits": 500, "credits_used": 0, "credits_remaining": 500, "max_credits_per_call": 50, "revoked": false}
 }
 ```
 
@@ -67,7 +79,7 @@ charge. Creating another purchase while the first is pending can create a
 separate charge. A different payment credential cannot replace one already
 submitted.
 
-With Stripe's Link Agent Wallet the whole flow is one command:
+With Stripe's Link Agent Wallet, this command requests the default $5 pack.
 
 ```bash
 link-cli mpp pay https://elevenflo.com/api/agent/v1/tab/purchases \
@@ -109,6 +121,7 @@ the tab's credits, usage, setting, revocation state and the last 20 debits.
 | --- | --- | --- |
 | `200` | Paid; credential and balance returned | Save the credential and receipt. |
 | `202` | Settlement pending | Retain the purchase ID and check its status. |
+| `400` | Invalid input | Use an exact catalog offer ID. Do not supply an amount or credit count. |
 | `402` | Quote awaiting payment | Review the offer and approve its MPP challenge. |
 | `404` | Purchase, tab or token not recognized | Check the retained purchase ID and token. |
 | `409` | Request identity or pending credential conflict | Reuse the original request and credential. |
