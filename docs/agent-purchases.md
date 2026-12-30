@@ -147,4 +147,5 @@ For several entries the default selection is the main PDFs. Use `filing_court_fi
 Return the held PDFs immediately. On a supported Claude connection, share the batch’s `filing_review_url` as **Review court fees on ElevenFlo**.
 It opens one itemized review for the missing files. Free and Pro readers approve the maximum there and pay the actual court fee for each PDF obtained.
 After approval, repeat the lookup and use `read_document_pages` when the document ID becomes available.
-Checking availability incurs no court fee. Court fees are billed separately from MCP credits.
+Each paid Pro seat includes $15 of court fees a month. `included_court_fees_remaining_usd_cents` states what is left when a review is available.
+Checking availability incurs no court fee. Court fees are separate from MCP credits.

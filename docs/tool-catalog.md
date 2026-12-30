@@ -871,7 +871,8 @@ Show the connected account's plan and MCP credits.
 
 - The optional `trigger` identifies why you checked your balance.
 - The result shows your current plan and the credits included, used and
-  remaining this week, along with the reset time. ChatGPT links to plan
+  remaining this week, along with the reset time. A paid Pro seat also sees
+  the court filings it has left this month. ChatGPT links to plan
   details on elevenflo.com. On clients that support purchases, Free
   accounts also see Pro pricing and a link to upgrade on elevenflo.com.
 - Costs no credits and works after a credit limit is reached. A client that
